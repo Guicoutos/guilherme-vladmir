@@ -10,48 +10,58 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#0d2039; --navy-2:#13294b; --ink:#e9eef6; --ink-soft:#a9b7cc;
-    --gold:#c6a35a; --gold-soft:#e7d7b0; --line:rgba(198,163,90,.28);
-    --surface:#13243f; --border:#20314f;
-    --maxw:1120px; --radius:6px;
+    --teal:#0e3a44; --teal-2:#124a56; --teal-deep:#082a32; --teal-soft:#0f4350;
+    --ink:#e9f1f2; --ink-soft:#a7c0c4;
+    --gold:#c9a24b; --gold-soft:#e6d2a0; --line:rgba(201,162,75,.28);
+    --border:#1a4651; --maxw:1120px; --radius:6px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--navy);color:var(--ink);font-family:"Inter",system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:var(--teal);color:var(--ink);font-family:"Inter",system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
   h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0;letter-spacing:.01em}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
   .gold{color:var(--gold)}
-  .demo-ribbon{background:#07152a;color:var(--gold-soft);font-size:.8rem;text-align:center;padding:7px 14px;letter-spacing:.02em}
+  .demo-ribbon{background:var(--teal-deep);color:var(--gold-soft);font-size:.8rem;text-align:center;padding:7px 14px}
   .demo-ribbon b{color:#fff}
 
-  header.nav{position:sticky;top:0;z-index:40;background:rgba(13,32,57,.85);backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--border)}
+  header.nav{position:sticky;top:0;z-index:40;background:rgba(14,58,68,.85);backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--border)}
   .nav-inner{display:flex;align-items:center;justify-content:space-between;height:76px}
   .logo{display:flex;align-items:center;gap:12px}
   .logo .mark{width:40px;height:40px}
-  .logo .txt{font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:700;letter-spacing:.06em;line-height:1}
-  .logo .txt small{display:block;font-family:"Inter";font-size:.58rem;letter-spacing:.42em;color:var(--gold);font-weight:600;margin-top:2px;text-transform:uppercase}
-  .nav-links{display:flex;gap:30px;align-items:center}
-  .nav-links a{color:var(--ink-soft);font-size:.86rem;font-weight:500;letter-spacing:.02em;transition:color .2s}
+  .logo .txt{font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:700;letter-spacing:.08em;line-height:1}
+  .logo .txt small{display:block;font-family:"Inter";font-size:.56rem;letter-spacing:.42em;color:var(--gold);font-weight:600;margin-top:2px;text-transform:uppercase}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{color:var(--ink-soft);font-size:.86rem;font-weight:500;transition:color .2s}
   .nav-links a:hover{color:var(--gold)}
+  .nav-links a.active{color:var(--gold)}
+  .social{display:flex;gap:8px;margin-left:6px}
+  .social a{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center}
+  .social a:hover{border-color:var(--gold)}
+  .social svg{width:15px;height:15px;fill:var(--ink-soft)}
+  .social a:hover svg{fill:var(--gold)}
   .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.84rem;letter-spacing:.04em;padding:13px 26px;border-radius:var(--radius);border:1px solid var(--gold);cursor:pointer;transition:background .2s,color .2s,transform .12s}
   .btn:active{transform:translateY(1px)}
-  .btn.primary{background:var(--gold);color:#1a1205}
+  .btn.primary{background:var(--gold);color:#201604}
   .btn.primary:hover{background:var(--gold-soft)}
   .btn.ghost{background:transparent;color:var(--gold)}
-  .btn.ghost:hover{background:rgba(198,163,90,.12)}
-  @media(max-width:880px){.nav-links{display:none}}
+  .btn.ghost:hover{background:rgba(201,162,75,.12)}
+  @media(max-width:980px){.nav-links{display:none}}
 
-  .hero{position:relative;padding:96px 0 84px;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 400px at 75% -10%,rgba(198,163,90,.14),transparent 60%);pointer-events:none}
-  .hero .inner{position:relative;max-width:62ch}
-  .kick{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+  /* HERO with real photo */
+  .hero{background:var(--teal);color:#fff;border-bottom:1px solid var(--border)}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;min-height:520px}
+  .hero .txt{padding:78px 0}
+  .kick{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-size:.76rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
   .kick::before{content:"";width:34px;height:1px;background:var(--gold)}
-  .hero h1{font-size:clamp(2.8rem,6.5vw,5rem);margin:22px 0 0}
-  .hero p{color:var(--ink-soft);font-size:1.12rem;max-width:52ch;margin:24px 0 0}
-  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
-  .stats{display:flex;gap:46px;flex-wrap:wrap;margin-top:56px;border-top:1px solid var(--border);padding-top:30px}
-  .stats .n{font-family:"Cormorant Garamond",serif;font-size:2.4rem;color:var(--gold);line-height:1}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);margin:22px 0 0}
+  .hero p{color:var(--ink-soft);font-size:1.12rem;max-width:46ch;margin:22px 0 0}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+  .hero .media{align-self:stretch;margin:30px -24px 30px 0;border-radius:10px 0 0 10px;overflow:hidden;background:#071e24 url("hero.jpg") center/cover;min-height:380px;border:1px solid var(--line);border-right:none}
+  @media(max-width:980px){.hero .wrap{grid-template-columns:1fr;min-height:0}.hero .txt{padding:52px 0 8px}.hero .media{order:-1;margin:0 -24px;border-radius:0;min-height:260px;border-left:none}}
+
+  .stats{display:flex;gap:46px;flex-wrap:wrap;margin-top:44px;border-top:1px solid var(--border);padding-top:28px}
+  .stats .n{font-family:"Cormorant Garamond",serif;font-size:2.3rem;color:var(--gold);line-height:1}
   .stats small{color:var(--ink-soft);font-size:.82rem;display:block;margin-top:4px}
 
   section{padding:80px 0;border-top:1px solid var(--border)}
@@ -61,16 +71,16 @@
   .sec-head p{color:var(--ink-soft);margin-top:14px}
 
   .areas{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
-  .area{background:var(--navy);padding:34px 30px;transition:background .3s}
-  .area:hover{background:var(--navy-2)}
-  .area .num{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:1.1rem;opacity:.7}
+  .area{background:var(--teal);padding:34px 30px;transition:background .3s}
+  .area:hover{background:var(--teal-2)}
+  .area .num{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:1.1rem;opacity:.75}
   .area h3{font-size:1.5rem;margin:14px 0 8px}
   .area p{color:var(--ink-soft);font-size:.92rem;margin:0}
   @media(max-width:860px){.areas{grid-template-columns:1fr 1fr}}
   @media(max-width:540px){.areas{grid-template-columns:1fr}}
 
   .about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-  .about .art{aspect-ratio:4/3;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--navy-2)}
+  .about .art{aspect-ratio:4/3;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--teal-2)}
   .about .art svg{width:100%;height:100%;display:block}
   .about ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
   .about li{display:flex;gap:12px;color:var(--ink);font-size:.98rem}
@@ -78,8 +88,8 @@
   @media(max-width:860px){.about{grid-template-columns:1fr;gap:34px}}
 
   .team{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .lawyer{border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--navy-2)}
-  .lawyer .ph{aspect-ratio:1/1;background:#0f223e}
+  .lawyer{border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--teal-2)}
+  .lawyer .ph{aspect-ratio:1/1;background:#0b2d35}
   .lawyer .ph svg{width:100%;height:100%}
   .lawyer .body{padding:20px 22px}
   .lawyer h3{font-size:1.35rem}
@@ -89,7 +99,7 @@
   @media(max-width:540px){.team{grid-template-columns:1fr}}
 
   .articles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .article{border:1px solid var(--border);border-radius:8px;padding:26px 24px;background:var(--navy-2);transition:border-color .25s,transform .25s}
+  .article{border:1px solid var(--border);border-radius:8px;padding:26px 24px;background:var(--teal-2);transition:border-color .25s,transform .25s}
   .article:hover{border-color:var(--gold);transform:translateY(-4px)}
   .article .tagp{color:var(--gold);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
   .article h3{font-size:1.35rem;margin:12px 0 10px}
@@ -97,11 +107,11 @@
   .article .more{color:var(--gold);font-size:.84rem;font-weight:600;margin-top:16px;display:inline-block}
   @media(max-width:860px){.articles{grid-template-columns:1fr}}
 
-  .cta-band{background:linear-gradient(135deg,var(--navy-2),#0a1a30);border:1px solid var(--line);border-radius:10px;padding:56px 44px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+  .cta-band{background:linear-gradient(135deg,var(--teal-2),var(--teal-deep));border:1px solid var(--line);border-radius:10px;padding:56px 44px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
   .cta-band h2{font-size:clamp(1.8rem,4vw,2.6rem)}
   .cta-band p{color:var(--ink-soft);margin-top:12px}
   label{display:block;font-size:.76rem;font-weight:600;color:var(--ink-soft);letter-spacing:.04em;margin-bottom:6px;text-transform:uppercase}
-  input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius);font:inherit;background:#0e2039;color:var(--ink)}
+  input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius);font:inherit;background:#0b2f38;color:var(--ink)}
   input:focus,select:focus,textarea:focus{outline:1px solid var(--gold);border-color:var(--gold)}
   .fld+.fld{margin-top:14px}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -113,7 +123,7 @@
   footer h4{color:var(--gold);font-family:"Inter";font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
   footer a{color:var(--ink-soft);font-size:.9rem;display:block;margin-bottom:8px}
   footer a:hover{color:var(--gold)}
-  footer .fine{border-top:1px solid var(--border);margin-top:30px;padding-top:18px;font-size:.76rem;color:#6d7e96;text-align:center}
+  footer .fine{border-top:1px solid var(--border);margin-top:30px;padding-top:18px;font-size:.76rem;color:#6f8d92;text-align:center}
   @media(max-width:640px){footer .cols{grid-template-columns:1fr}}
 </style>
 </head>
@@ -124,34 +134,77 @@
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="logo" href="#top">
-      <svg class="mark" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="23" stroke="#c6a35a" stroke-width="1.5"/><path d="M24 11v26M15 17h18" stroke="#c6a35a" stroke-width="1.6" stroke-linecap="round"/><path d="M15 17l-4 8h8zM33 17l-4 8h8z" stroke="#c6a35a" stroke-width="1.4" stroke-linejoin="round" fill="rgba(198,163,90,.12)"/><path d="M19 37h10" stroke="#c6a35a" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg class="mark" viewBox="0 0 48 48" fill="none"><path d="M24 9v30M15 15h18" stroke="#c9a24b" stroke-width="1.8" stroke-linecap="round"/><path d="M15 15l-5 9h10zM33 15l-5 9h10z" stroke="#c9a24b" stroke-width="1.5" stroke-linejoin="round" fill="rgba(201,162,75,.12)"/><path d="M18 39h12" stroke="#c9a24b" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="12" r="2.4" fill="#c9a24b"/></svg>
       <span class="txt">ZEUS<small>Advogados</small></span>
     </a>
     <nav class="nav-links">
-      <a href="#areas">Áreas de atuação</a>
-      <a href="#escritorio">O escritório</a>
-      <a href="#equipe">Advogados</a>
-      <a href="#artigos">Artigos</a>
+      <a href="#top" class="active">Home</a>
+      <a href="#escritorio">Sobre</a>
+      <a href="#areas">Áreas de Atuação</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#artigos">Blog</a>
       <a href="#contato">Contato</a>
+      <span class="social">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 8.5A3.5 3.5 0 1 0 15.5 12 3.5 3.5 0 0 0 12 8.5zm0 5.8A2.3 2.3 0 1 1 14.3 12 2.3 2.3 0 0 1 12 14.3zM16.9 7a.8.8 0 1 1-.8.8.8.8 0 0 1 .8-.8zM12 5.8c2 0 2.3 0 3.1.05 2.1.1 3 1 3.1 3.1.04.8.05 1.1.05 3.1s0 2.3-.05 3.1c-.1 2.1-1 3-3.1 3.1-.8.04-1.1.05-3.1.05s-2.3 0-3.1-.05c-2.1-.1-3-1-3.1-3.1C5.8 14.3 5.8 14 5.8 12s0-2.3.05-3.1c.1-2.1 1-3 3.1-3.1C9.7 5.8 10 5.8 12 5.8M12 4.5c-2 0-2.3 0-3.1.05C6 4.7 4.7 6 4.55 8.9 4.5 9.7 4.5 10 4.5 12s0 2.3.05 3.1C4.7 18 6 19.3 8.9 19.45c.8.04 1.1.05 3.1.05s2.3 0 3.1-.05c2.9-.15 4.2-1.45 4.35-4.35.04-.8.05-1.1.05-3.1s0-2.3-.05-3.1C19.3 6 18 4.7 15.1 4.55 14.3 4.5 14 4.5 12 4.5z"/></svg></a>
+        <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 0-6.9 12l-1 3.6 3.7-1A8 8 0 1 0 12 4zm0 14.5a6.5 6.5 0 0 1-3.3-.9l-.24-.14-2.2.58.59-2.14-.15-.25A6.5 6.5 0 1 1 12 18.5zm3.6-4.9c-.2-.1-1.2-.58-1.37-.64s-.32-.1-.45.1-.52.64-.64.77-.23.15-.43.05a5.3 5.3 0 0 1-2.6-2.28c-.2-.34.2-.31.55-1.04a.35.35 0 0 0 0-.33c0-.1-.45-1.1-.62-1.5s-.33-.34-.45-.34h-.38a.74.74 0 0 0-.53.25 2.23 2.23 0 0 0-.7 1.66 3.87 3.87 0 0 0 .81 2.05 8.86 8.86 0 0 0 3.4 3c.47.2.84.33 1.13.42a2.72 2.72 0 0 0 1.25.08c.38-.06 1.2-.49 1.36-.96a1.69 1.69 0 0 0 .12-.96c-.05-.09-.18-.14-.38-.24z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 22v-8h3l.5-3H13V9c0-.9.3-1.5 1.6-1.5H17V4.8C16.6 4.8 15.4 4.7 14.1 4.7 11.4 4.7 9.6 6.3 9.6 9.2V11H7v3h2.6v8z"/></svg></a>
+      </span>
     </nav>
-    <a class="btn primary" href="#contato">Fale com um advogado</a>
+    <a class="btn primary" href="#contato">Agendar uma Reunião</a>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero" style="border-top:none">
-    <div class="wrap inner">
-      <span class="kick">Advocacia · desde 2008</span>
-      <h1>Defesa <span class="gold">séria</span> dos seus direitos.</h1>
-      <p>Assessoria jurídica estratégica para pessoas e empresas, com atendimento próximo e soluções sob medida para cada caso.</p>
-      <div class="hero-cta">
-        <a class="btn primary" href="#contato">Agende uma consulta</a>
-        <a class="btn ghost" href="#areas">Áreas de atuação</a>
+  <section class="hero">
+    <div class="wrap">
+      <div class="txt">
+        <span class="kick">Advocacia · desde 2008</span>
+        <h1>Defendemos seus direitos com <span class="gold">compromisso</span> e excelência</h1>
+        <p>Advocacia dedicada a proteger seus interesses e garantir seus direitos, com atendimento próximo e soluções sob medida para cada caso.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#contato">Agendar uma Reunião →</a>
+          <a class="btn ghost" href="#areas">Áreas de atuação</a>
+        </div>
+        <div class="stats">
+          <div><div class="n">16+</div><small>anos de atuação*</small></div>
+          <div><div class="n">2.500+</div><small>casos conduzidos*</small></div>
+          <div><div class="n">6</div><small>áreas do direito</small></div>
+        </div>
       </div>
-      <div class="stats">
-        <div><div class="n">16+</div><small>anos de atuação*</small></div>
-        <div><div class="n">2.500+</div><small>casos conduzidos*</small></div>
-        <div><div class="n">6</div><small>áreas do direito</small></div>
+      <div class="media" role="img" aria-label="Martelo de juiz sobre documentos jurídicos"></div>
+    </div>
+  </section>
+
+  <section id="escritorio">
+    <div class="wrap about">
+      <div>
+        <span class="kick">O Escritório</span>
+        <h2 style="font-size:clamp(2.2rem,5vw,3.2rem);margin-top:12px">Zeus Advogados</h2>
+        <p style="color:var(--ink-soft);margin-top:16px">Aqui na Zeus Advocacia, somos mais que um escritório jurídico: somos seus parceiros na busca por justiça e soluções legais eficazes. Sob a liderança do advogado Fernando Soares, nossa equipe dedica-se a oferecer um atendimento próximo, técnico e transparente.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Análise honesta das chances de cada caso, sem falsas promessas.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Acompanhamento próximo e atualizações constantes do processo.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Honorários claros, combinados antes de qualquer etapa.</span></li>
+        </ul>
+      </div>
+      <div class="art">
+        <svg viewBox="0 0 480 360" role="img" aria-label="Ilustração de biblioteca jurídica">
+          <rect width="480" height="360" fill="#0b2d35"/>
+          <g stroke="#15414c" stroke-width="2"><path d="M40 70h400M40 150h400M40 230h400M40 300h400"/></g>
+          <g>
+            <rect x="60" y="30" width="18" height="40" fill="#c9a24b" opacity=".8"/><rect x="82" y="26" width="16" height="44" fill="#15414c"/><rect x="102" y="34" width="20" height="36" fill="#9c7f41"/><rect x="126" y="28" width="14" height="42" fill="#1a4c58"/>
+            <rect x="320" y="30" width="16" height="40" fill="#1a4c58"/><rect x="340" y="26" width="18" height="44" fill="#c9a24b" opacity=".7"/><rect x="362" y="34" width="14" height="36" fill="#15414c"/><rect x="380" y="28" width="20" height="42" fill="#9c7f41"/>
+          </g>
+          <g>
+            <rect x="70" y="112" width="18" height="38" fill="#1a4c58"/><rect x="92" y="108" width="16" height="42" fill="#9c7f41"/><rect x="112" y="116" width="20" height="34" fill="#c9a24b" opacity=".7"/>
+            <rect x="350" y="110" width="16" height="40" fill="#15414c"/><rect x="370" y="116" width="20" height="34" fill="#1a4c58"/>
+          </g>
+          <g transform="translate(240 150)" stroke="#c9a24b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M0 0v96M-54 96h108"/><path d="M-52 20h104"/>
+            <path d="M-52 20l-18 34h36zM52 20l-18 34h36z" fill="rgba(201,162,75,.1)"/>
+            <circle cx="0" cy="8" r="5" fill="#c9a24b"/>
+          </g>
+        </svg>
       </div>
     </div>
   </section>
@@ -174,41 +227,6 @@
     </div>
   </section>
 
-  <section id="escritorio">
-    <div class="wrap about">
-      <div>
-        <span class="kick">O escritório</span>
-        <h2 style="font-size:clamp(2rem,4.5vw,3rem);margin-top:12px">Compromisso com cada cliente</h2>
-        <p style="color:var(--ink-soft);margin-top:16px">O Zeus Advogados nasceu da convicção de que uma boa defesa começa pela escuta. Combinamos técnica apurada com um atendimento humano e transparente, do primeiro contato à solução.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Análise honesta das chances de cada caso, sem falsas promessas.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Acompanhamento próximo e atualizações constantes do processo.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Honorários claros, combinados antes de qualquer etapa.</span></li>
-        </ul>
-      </div>
-      <div class="art">
-        <svg viewBox="0 0 480 360" role="img" aria-label="Ilustração de biblioteca jurídica">
-          <rect width="480" height="360" fill="#0f223e"/>
-          <g stroke="#1d3254" stroke-width="2"><path d="M40 70h400M40 150h400M40 230h400M40 300h400"/></g>
-          <g>
-            <rect x="60" y="30" width="18" height="40" fill="#c6a35a" opacity=".8"/><rect x="82" y="26" width="16" height="44" fill="#1d3254"/><rect x="102" y="34" width="20" height="36" fill="#9c7f41"/><rect x="126" y="28" width="14" height="42" fill="#2a4066"/>
-            <rect x="320" y="30" width="16" height="40" fill="#2a4066"/><rect x="340" y="26" width="18" height="44" fill="#c6a35a" opacity=".7"/><rect x="362" y="34" width="14" height="36" fill="#1d3254"/><rect x="380" y="28" width="20" height="42" fill="#9c7f41"/>
-          </g>
-          <g>
-            <rect x="70" y="112" width="18" height="38" fill="#2a4066"/><rect x="92" y="108" width="16" height="42" fill="#9c7f41"/><rect x="112" y="116" width="20" height="34" fill="#c6a35a" opacity=".7"/>
-            <rect x="350" y="110" width="16" height="40" fill="#1d3254"/><rect x="370" y="116" width="20" height="34" fill="#2a4066"/>
-          </g>
-          <!-- scales -->
-          <g transform="translate(240 150)" stroke="#c6a35a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M0 0v96M-54 96h108"/><path d="M0 14h0"/><path d="M-52 20h104"/>
-            <path d="M-52 20l-18 34h36zM52 20l-18 34h36z" fill="rgba(198,163,90,.1)"/>
-            <circle cx="0" cy="8" r="5" fill="#c6a35a"/>
-          </g>
-        </svg>
-      </div>
-    </div>
-  </section>
-
   <section id="equipe">
     <div class="wrap">
       <div class="sec-head center">
@@ -216,9 +234,9 @@
         <h2>Uma equipe à altura da sua causa</h2>
       </div>
       <div class="team">
-        <div class="lawyer"><div class="ph"><svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#0f223e"/><circle cx="60" cy="46" r="22" fill="#1d3254"/><path d="M22 116c4-24 18-34 38-34s34 10 38 34z" fill="#1d3254"/><circle cx="60" cy="46" r="22" fill="none" stroke="#c6a35a" stroke-width="1.5"/></svg></div><div class="body"><h3>Dr. Marcos Andrade</h3><div class="role">Sócio · Trabalhista</div><div class="oab">OAB/UF 000.000 (exemplo)</div></div></div>
-        <div class="lawyer"><div class="ph"><svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#0f223e"/><circle cx="60" cy="46" r="22" fill="#1d3254"/><path d="M22 116c4-24 18-34 38-34s34 10 38 34z" fill="#1d3254"/><circle cx="60" cy="46" r="22" fill="none" stroke="#c6a35a" stroke-width="1.5"/></svg></div><div class="body"><h3>Dra. Beatriz Rocha</h3><div class="role">Sócia · Empresarial</div><div class="oab">OAB/UF 000.000 (exemplo)</div></div></div>
-        <div class="lawyer"><div class="ph"><svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#0f223e"/><circle cx="60" cy="46" r="22" fill="#1d3254"/><path d="M22 116c4-24 18-34 38-34s34 10 38 34z" fill="#1d3254"/><circle cx="60" cy="46" r="22" fill="none" stroke="#c6a35a" stroke-width="1.5"/></svg></div><div class="body"><h3>Dr. Felipe Tavares</h3><div class="role">Tributário · Civil</div><div class="oab">OAB/UF 000.000 (exemplo)</div></div></div>
+        <div class="lawyer"><div class="ph"><svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#0b2d35"/><circle cx="60" cy="46" r="22" fill="#15414c"/><path d="M22 116c4-24 18-34 38-34s34 10 38 34z" fill="#15414c"/><circle cx="60" cy="46" r="22" fill="none" stroke="#c9a24b" stroke-width="1.5"/></svg></div><div class="body"><h3>Dr. Fernando Soares</h3><div class="role">Sócio-fundador · Trabalhista</div><div class="oab">OAB/UF 000.000 (exemplo)</div></div></div>
+        <div class="lawyer"><div class="ph"><svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#0b2d35"/><circle cx="60" cy="46" r="22" fill="#15414c"/><path d="M22 116c4-24 18-34 38-34s34 10 38 34z" fill="#15414c"/><circle cx="60" cy="46" r="22" fill="none" stroke="#c9a24b" stroke-width="1.5"/></svg></div><div class="body"><h3>Dra. Beatriz Rocha</h3><div class="role">Sócia · Empresarial</div><div class="oab">OAB/UF 000.000 (exemplo)</div></div></div>
+        <div class="lawyer"><div class="ph"><svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#0b2d35"/><circle cx="60" cy="46" r="22" fill="#15414c"/><path d="M22 116c4-24 18-34 38-34s34 10 38 34z" fill="#15414c"/><circle cx="60" cy="46" r="22" fill="none" stroke="#c9a24b" stroke-width="1.5"/></svg></div><div class="body"><h3>Dr. Felipe Tavares</h3><div class="role">Tributário · Civil</div><div class="oab">OAB/UF 000.000 (exemplo)</div></div></div>
       </div>
     </div>
   </section>
@@ -226,7 +244,7 @@
   <section id="artigos">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kick">Artigos & conteúdo</span>
+        <span class="kick">Blog & conteúdo</span>
         <h2>Orientação que informa suas decisões</h2>
         <p>Conteúdos ilustrativos, apenas para demonstração de layout do blog.</p>
       </div>
@@ -266,11 +284,11 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <div class="logo"><svg class="mark" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="23" stroke="#c6a35a" stroke-width="1.5"/><path d="M24 11v26M15 17h18" stroke="#c6a35a" stroke-width="1.6" stroke-linecap="round"/><path d="M15 17l-4 8h8zM33 17l-4 8h8z" stroke="#c6a35a" stroke-width="1.4" stroke-linejoin="round" fill="rgba(198,163,90,.12)"/><path d="M19 37h10" stroke="#c6a35a" stroke-width="1.6" stroke-linecap="round"/></svg><span class="txt">ZEUS<small>Advogados</small></span></div>
+        <div class="logo"><svg class="mark" viewBox="0 0 48 48" fill="none"><path d="M24 9v30M15 15h18" stroke="#c9a24b" stroke-width="1.8" stroke-linecap="round"/><path d="M15 15l-5 9h10zM33 15l-5 9h10z" stroke="#c9a24b" stroke-width="1.5" stroke-linejoin="round" fill="rgba(201,162,75,.12)"/><path d="M18 39h12" stroke="#c9a24b" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="12" r="2.4" fill="#c9a24b"/></svg><span class="txt">ZEUS<small>Advogados</small></span></div>
         <p style="color:var(--ink-soft);font-size:.9rem;max-width:36ch;margin-top:14px">Advocacia estratégica para pessoas e empresas, com atendimento próximo e transparente.</p>
       </div>
-      <div><h4>Navegação</h4><a href="#areas">Áreas de atuação</a><a href="#escritorio">O escritório</a><a href="#equipe">Advogados</a><a href="#artigos">Artigos</a></div>
-      <div><h4>Contato</h4><a href="#contato">Fale com um advogado</a><a href="tel:+550000000000">(00) 0000-0000 (exemplo)</a><a href="#">Rua Exemplo, 000 — Cidade/UF</a><a href="#">contato@exemplo.adv.br</a></div>
+      <div><h4>Navegação</h4><a href="#areas">Áreas de atuação</a><a href="#escritorio">O escritório</a><a href="#equipe">Equipe</a><a href="#artigos">Blog</a></div>
+      <div><h4>Contato</h4><a href="#contato">Agendar uma reunião</a><a href="tel:+550000000000">(00) 0000-0000 (exemplo)</a><a href="#">Rua Exemplo, 000 — Cidade/UF</a><a href="#">contato@exemplo.adv.br</a></div>
     </div>
     <div class="fine">Conteúdo ilustrativo para demonstração de portfólio — Zeus Advogados não é um escritório real; nomes, números de OAB, profissionais e artigos são fictícios. Desenvolvido por Guilherme Vladmir.</div>
   </div>
@@ -281,7 +299,7 @@
     e.preventDefault();
     var m=document.getElementById('demoMsg');
     m.textContent='✓ Em um site real, sua mensagem seria enviada agora. Esta é uma demonstração — nenhum dado foi enviado.';
-    m.style.color='#c6a35a';
+    m.style.color='#c9a24b';
     return false;
   }
 </script>
