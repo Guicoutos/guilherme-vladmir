@@ -1,320 +1,209 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Inovare Odontologia — Clínica Odontológica</title>
-<meta name="description" content="Inovare Odontologia — clínica odontológica com clínica geral, ortodontia, implantes e estética. Site institucional (demonstração de portfólio).">
+<title>Inovare Odontologia — Clínica odontológica na Vila Mariana, SP</title>
+<meta name="description" content="Inovare Odontologia — clínica odontológica em São Paulo: clínica geral, ortodontia, implantes, estética e odontopediatria. Demonstração de portfólio (dados fictícios).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#f5f6fb; --surface:#ffffff; --ink:#15213f; --muted:#5e6b84;
-    --navy:#1b2a78; --navy-deep:#131f54; --navy-soft:#e9ecf8;
-    --orange:#f58220; --orange-deep:#d96f12; --orange-soft:#fff0e2;
-    --border:#e4e7f2; --shadow:0 1px 2px rgba(19,31,84,.05), 0 18px 40px rgba(19,31,84,.10);
-    --radius:16px; --maxw:1120px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  h1,h2,h3{font-family:"Poppins",system-ui,sans-serif;font-weight:600;line-height:1.14;margin:0}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-  .demo-ribbon{background:var(--navy-deep);color:#c9d2f3;font-size:.8rem;text-align:center;padding:7px 14px}
-  .demo-ribbon b{color:#fff}
-
-  /* top bar */
-  .topbar{background:var(--navy);color:#cdd6f5;font-size:.82rem}
-  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:42px;gap:16px}
-  .topbar .info{display:flex;gap:22px;flex-wrap:wrap}
-  .topbar .info span{display:inline-flex;align-items:center;gap:7px}
-  .topbar .info svg{width:14px;height:14px;stroke:var(--orange)}
-  .topbar .social{display:flex;gap:8px}
-  .topbar .social a{width:26px;height:26px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
-  .topbar .social svg{width:14px;height:14px;fill:#fff}
-  @media(max-width:760px){.topbar .info span:first-child{display:none}}
-
-  header.nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--border)}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
-  .logo{display:flex;align-items:center;gap:11px}
-  .logo .mark{width:40px;height:40px}
-  .logo .txt{font-family:"Poppins",sans-serif;font-weight:700;font-size:1.22rem;letter-spacing:.02em;color:var(--navy);line-height:1}
-  .logo .txt small{display:block;font-size:.56rem;letter-spacing:.34em;color:var(--orange);font-weight:600;margin-top:2px}
-  .nav-links{display:flex;gap:26px;align-items:center}
-  .nav-links a{color:var(--navy);font-size:.9rem;font-weight:500;transition:color .2s}
-  .nav-links a:hover{color:var(--orange)}
-  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem;padding:12px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .12s,filter .2s,background .2s,color .2s}
-  .btn:active{transform:translateY(1px)}
-  .btn.primary{background:var(--orange);color:#fff}
-  .btn.primary:hover{background:var(--orange-deep)}
-  .btn.ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
-  .btn.ghost:hover{background:rgba(255,255,255,.12)}
-  .btn.outline{background:transparent;border-color:var(--border);color:var(--navy)}
-  .btn.outline:hover{border-color:var(--orange);color:var(--orange)}
-  @media(max-width:880px){.nav-links{display:none}}
-
-  /* HERO */
-  .hero{background:var(--navy);color:#fff}
-  .hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center;min-height:500px}
-  .hero .txt{padding:72px 0}
-  .hero .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--orange);font-weight:600;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
-  .hero h1{font-size:clamp(2.3rem,5vw,3.6rem);margin:18px 0 0}
-  .hero p.lead{color:#c9d2f3;font-size:1.08rem;max-width:44ch;margin:18px 0 0}
-  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-  .trust{display:flex;gap:30px;margin-top:38px;flex-wrap:wrap}
-  .trust .n{font-family:"Poppins",sans-serif;font-weight:700;font-size:1.7rem;color:#fff;line-height:1}
-  .trust small{color:#aeb9e4;font-size:.8rem}
-  .hero .media{align-self:stretch;margin:28px -24px 28px 0;border-radius:18px 0 0 18px;overflow:hidden;background:#0f1a46 url("hero.jpg") center/cover;min-height:360px}
-  @media(max-width:880px){.hero .wrap{grid-template-columns:1fr;min-height:0}.hero .txt{padding:48px 0 8px}.hero .media{order:-1;margin:0 -24px;border-radius:0;min-height:260px}}
-
-  section{padding:64px 0}
-  .sec-head{text-align:center;max-width:52ch;margin:0 auto 42px}
-  .sec-head .kick{color:var(--orange);font-weight:600;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
-  .sec-head h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-top:10px;color:var(--navy)}
-  .sec-head p{color:var(--muted);margin:12px 0 0}
-
-  .grid{display:grid;gap:18px}
-  .cols-3{grid-template-columns:repeat(3,1fr)}
-  .cols-4{grid-template-columns:repeat(4,1fr)}
-  @media(max-width:860px){.cols-3,.cols-4{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:540px){.cols-3,.cols-4{grid-template-columns:1fr}}
-
-  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px 24px;transition:transform .25s,box-shadow .25s,border-color .25s}
-  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--orange)}
-  .card .ic{width:50px;height:50px;border-radius:12px;background:var(--navy-soft);display:grid;place-items:center;margin-bottom:16px}
-  .card .ic svg{width:26px;height:26px;stroke:var(--navy)}
-  .card h3{font-size:1.12rem;color:var(--navy)}
-  .card p{color:var(--muted);font-size:.92rem;margin:8px 0 0}
-
-  .team .member{text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px 18px}
-  .team .avatar{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;overflow:hidden;background:var(--navy-soft)}
-  .team .avatar svg{width:100%;height:100%}
-  .team h3{font-size:1.06rem;color:var(--navy)}
-  .team .role{color:var(--orange);font-weight:600;font-size:.86rem;margin-top:3px}
-  .team .cro{color:var(--muted);font-size:.78rem;margin-top:6px}
-
-  .why{background:var(--navy);color:#eef1fb;border-radius:26px;padding:54px 40px}
-  .why .sec-head h2{color:#fff}.why .sec-head .kick{color:var(--orange)}.why .sec-head p{color:#c2cbee}
-  .why .grid .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
-  .why .grid .card:hover{border-color:var(--orange)}
-  .why .grid .card h3{color:#fff}.why .grid .card p{color:#c2cbee}
-  .why .grid .card .ic{background:rgba(255,255,255,.12)}.why .grid .card .ic svg{stroke:var(--orange)}
-
-  .reviews .quote{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px 24px}
-  .stars{color:var(--orange);font-size:1rem;letter-spacing:2px}
-  .reviews blockquote{margin:12px 0 16px;font-size:1rem;color:var(--ink)}
-  .reviews .who{display:flex;align-items:center;gap:12px}
-  .reviews .who .dot{width:40px;height:40px;border-radius:50%;background:var(--navy-soft);display:grid;place-items:center;color:var(--navy);font-weight:700}
-  .reviews .who b{font-size:.92rem;color:var(--navy)}
-  .reviews .who small{color:var(--muted);display:block;font-size:.78rem}
-
-  .booking{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:26px;padding:44px 40px;box-shadow:var(--shadow)}
-  .booking h2{font-size:clamp(1.6rem,3.5vw,2.2rem);color:var(--navy)}
-  .booking p{color:var(--muted);margin-top:10px}
-  .booking ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
-  .booking li{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:.94rem}
-  .booking li svg{width:18px;height:18px;stroke:var(--orange);flex:none}
-  .booking .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--orange);font-weight:600;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
-  form .row{display:grid;gap:14px}
-  form .two{grid-template-columns:1fr 1fr}
-  @media(max-width:540px){form .two{grid-template-columns:1fr}}
-  label{display:block;font-size:.82rem;font-weight:600;color:var(--muted);margin-bottom:6px}
-  input,select{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font:inherit;background:var(--bg);color:var(--ink)}
-  input:focus,select:focus{outline:2px solid var(--navy);outline-offset:1px}
-  .form-note{font-size:.76rem;color:var(--muted);margin-top:12px}
-  @media(max-width:860px){.booking{grid-template-columns:1fr;padding:32px 24px}}
-
-  footer{background:var(--navy-deep);color:#b9c3ea;padding:48px 0 30px;margin-top:40px}
-  footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
-  footer h4{color:#fff;font-family:"Poppins";font-size:.95rem;margin:0 0 12px}
-  footer a{color:#b9c3ea;font-size:.9rem;display:block;margin-bottom:7px}
-  footer a:hover{color:var(--orange)}
-  footer .fine{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-top:18px;font-size:.78rem;color:#8491c4;text-align:center}
-  @media(max-width:640px){footer .cols{grid-template-columns:1fr}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body data-page="home">
+<div class="cq" style="width:100%;font-family:Manrope,system-ui,sans-serif;color:#13302B;background:#F7F3EC;font-size:16px;line-height:1.6">
+<div id="site-header"></div>
 
-<div class="demo-ribbon">Protótipo ilustrativo — <b>demonstração de portfólio</b>. Nome, dados e depoimentos são fictícios.</div>
-
-<div class="topbar">
-  <div class="wrap">
-    <div class="info">
-      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Rua Rio de Janeiro, 000, Centro, Rio de Janeiro - RJ</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Seg a Sex: 07:30 às 17:30</span>
+<main>
+<!-- HERO -->
+<section style="position:relative;overflow:hidden">
+  <div class="pad-s" style="max-width:1240px;margin:0 auto;padding:72px 32px 96px;display:flex;flex-wrap:wrap;align-items:center;gap:56px">
+    <div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:28px">
+      <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:999px;background:#DCE8E1;font-size:14px;font-weight:600;color:#1F5C50"><span aria-hidden="true" style="width:22px;height:22px;border-radius:50%;background:#D9F26B;display:flex;align-items:center;justify-content:center;font-size:12px;color:#13302B">✦</span>Clínica odontológica na Vila Mariana, SP</span>
+      <h1 class="serif" style="margin:0;font-size:clamp(46px,6.2vw,84px);line-height:0.98;letter-spacing:-0.025em;font-weight:400">Sorrisos saudáveis, <em style="color:#1F5C50">cuidados sem pressa.</em></h1>
+      <p style="margin:0;font-size:19px;line-height:1.6;color:#3E524D;max-width:520px">Na Inovare, cada consulta começa com escuta. Diagnóstico digital, plano de tratamento explicado em detalhes e uma equipe que acompanha você do primeiro check-up à manutenção.</p>
+      <div class="stack-s" style="display:flex;flex-wrap:wrap;gap:12px">
+        <a href="contato.html" class="btn btn-p" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 30px;border-radius:999px;background:#1F5C50;color:#F7F3EC;font-weight:700;font-size:17px">Agendar avaliação <span class="arw" aria-hidden="true">→</span></a>
+        <a href="especialidades.html" class="btn btn-g" style="display:inline-flex;align-items:center;justify-content:center;height:58px;padding:0 28px;border-radius:999px;border:1.5px solid #13302B;color:#13302B;font-weight:700;font-size:17px">Ver especialidades</a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:28px;padding-top:8px;font-size:14px;color:#3E524D">
+        <div style="display:flex;flex-direction:column"><strong class="serif" style="font-size:34px;color:#13302B;line-height:1.1">4,9 <span style="font-size:20px;color:#1F5C50">★</span></strong>média em 1.280 avaliações</div>
+        <div style="display:flex;flex-direction:column"><strong class="serif" style="font-size:34px;color:#13302B;line-height:1.1">12 mil+</strong>pacientes atendidos</div>
+        <div style="display:flex;flex-direction:column"><strong class="serif" style="font-size:34px;color:#13302B;line-height:1.1">14 anos</strong>de clínica</div>
+      </div>
     </div>
-    <div class="social">
-      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 22v-8h3l.5-3H13V9c0-.9.3-1.5 1.6-1.5H17V4.8C16.6 4.8 15.4 4.7 14.1 4.7 11.4 4.7 9.6 6.3 9.6 9.2V11H7v3h2.6v8z"/></svg></a>
-      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 8.5A3.5 3.5 0 1 0 15.5 12 3.5 3.5 0 0 0 12 8.5zm0 5.8A2.3 2.3 0 1 1 14.3 12 2.3 2.3 0 0 1 12 14.3zM16.9 7a.8.8 0 1 1-.8.8.8.8 0 0 1 .8-.8zM12 5.8c2 0 2.3 0 3.1.05 2.1.1 3 1 3.1 3.1.04.8.05 1.1.05 3.1s0 2.3-.05 3.1c-.1 2.1-1 3-3.1 3.1-.8.04-1.1.05-3.1.05s-2.3 0-3.1-.05c-2.1-.1-3-1-3.1-3.1C5.8 14.3 5.8 14 5.8 12s0-2.3.05-3.1c.1-2.1 1-3 3.1-3.1C9.7 5.8 10 5.8 12 5.8M12 4.5c-2 0-2.3 0-3.1.05C6 4.7 4.7 6 4.55 8.9 4.5 9.7 4.5 10 4.5 12s0 2.3.05 3.1C4.7 18 6 19.3 8.9 19.45c.8.04 1.1.05 3.1.05s2.3 0 3.1-.05c2.9-.15 4.2-1.45 4.35-4.35.04-.8.05-1.1.05-3.1s0-2.3-.05-3.1C19.3 6 18 4.7 15.1 4.55 14.3 4.5 14 4.5 12 4.5z"/></svg></a>
-      <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 0-6.9 12l-1 3.6 3.7-1A8 8 0 1 0 12 4zm0 14.5a6.5 6.5 0 0 1-3.3-.9l-.24-.14-2.2.58.59-2.14-.15-.25A6.5 6.5 0 1 1 12 18.5zm3.6-4.9c-.2-.1-1.2-.58-1.37-.64s-.32-.1-.45.1-.52.64-.64.77-.23.15-.43.05a5.3 5.3 0 0 1-2.6-2.28c-.2-.34.2-.31.55-1.04a.35.35 0 0 0 0-.33c0-.1-.45-1.1-.62-1.5s-.33-.34-.45-.34h-.38a.74.74 0 0 0-.53.25 2.23 2.23 0 0 0-.7 1.66 3.87 3.87 0 0 0 .81 2.05 8.86 8.86 0 0 0 3.4 3c.47.2.84.33 1.13.42a2.72 2.72 0 0 0 1.25.08c.38-.06 1.2-.49 1.36-.96a1.69 1.69 0 0 0 .12-.96c-.05-.09-.18-.14-.38-.24z"/></svg></a>
+    <div style="flex:1 1 440px;min-width:0;position:relative;padding:24px 0">
+      <svg aria-hidden="true" viewBox="0 0 400 400" style="position:absolute;width:78%;right:-8%;top:-6%"><path d="M200 20c90 0 170 60 170 170s-80 190-180 190S20 300 30 190 110 20 200 20z" fill="#DCE8E1"></path></svg>
+      <div style="position:relative;width:100%;aspect-ratio:4 / 4.6;border-radius:260px 260px 36px 36px;overflow:hidden;background:#C9D9D0">
+        <img class="slot-img" src="https://images.unsplash.com/photo-1777331903190-341a3dd0441b?w=900&h=1040&q=80&auto=format&fit=crop" alt="Paciente sorrindo durante atendimento com a dentista" loading="eager">
+      </div>
+      <div style="position:absolute;left:-24px;bottom:56px;background:#FFFFFF;border-radius:20px;padding:16px 20px;box-shadow:0 24px 48px -24px rgba(19,48,43,0.35);display:flex;align-items:center;gap:14px">
+        <span aria-hidden="true" style="width:44px;height:44px;border-radius:14px;background:#D9F26B;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#13302B" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg></span>
+        <span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:12px;color:#4A5E59">Próximo horário livre</span><strong style="font-size:15px">Amanhã, às 9h30</strong></span>
+      </div>
+      <div style="position:absolute;right:-8px;top:64px;background:#13302B;color:#F7F3EC;border-radius:20px;padding:14px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 24px 48px -24px rgba(19,48,43,0.5)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D9F26B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
+        <span style="font-size:14px;line-height:1.3"><strong>100% rastreado</strong><br><span style="color:#C9D8D1">ciclo de esterilização</span></span>
+      </div>
     </div>
   </div>
-</div>
+</section>
 
-<header class="nav">
-  <div class="wrap nav-inner">
-    <a class="logo" href="#top">
-      <svg class="mark" viewBox="0 0 48 48" fill="none"><path d="M24 11c-4-4-10-4-12 0-2.4 4.6-.6 12 2 18 1.2 2.8 2.6 6 4 6s2-2.8 3-6c.6-2 1-3 3-3s2.4 1 3 3c1 3.2 2 6 3 6s2.8-3.2 4-6" stroke="#1b2a78" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 11c4-4 10-4 12 0 1 1.9 1.2 4.4.8 7" stroke="#f58220" stroke-width="3.2" stroke-linecap="round"/></svg>
-      <span class="txt">INOVARE<small>ODONTOLOGIA</small></span>
-    </a>
-    <nav class="nav-links">
-      <a href="#top">Home</a>
-      <a href="#clinica">A Clínica</a>
-      <a href="#equipe">Equipe</a>
-      <a href="#especialidades">Especialidades</a>
-      <a href="#depoimentos">Depoimentos</a>
-      <a href="#agendar">Contato</a>
-    </nav>
-    <a class="btn primary" href="#agendar">Agendar Consulta</a>
+<!-- ESPECIALIDADES -->
+<section aria-labelledby="esp-t" style="background:#FFFFFF;border-top:1px solid #ECE5D8;border-bottom:1px solid #ECE5D8">
+  <div class="pad-s" style="max-width:1240px;margin:0 auto;padding:88px 32px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px">
+      <div style="max-width:620px">
+        <p style="margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:0.16em;color:#1F5C50">ESPECIALIDADES</p>
+        <h2 id="esp-t" class="serif" style="margin:0;font-size:clamp(36px,4.4vw,56px);line-height:1.05">Tudo o que o seu sorriso precisa, sob o mesmo teto.</h2>
+      </div>
+      <a href="especialidades.html" class="lnk" style="font-weight:700;color:#1F5C50;font-size:16px">Ver todas as especialidades <span class="arw" aria-hidden="true">→</span></a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:16px">
+      <a href="especialidades.html" class="card" style="text-decoration:none;color:#13302B;background:#F7F3EC;border:1px solid #ECE5D8;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px;min-height:196px">
+        <span style="width:52px;height:52px;border-radius:16px;background:#DCE8E1;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F5C50" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5c-2.4 0-3.8 1.9-3.8 4.3 0 2.8 1.5 4.3 1.9 7.1.4 2.9 1 5.6 2.4 5.6s1.7-3.7 2.4-5.6c.3-.8 1.9-.8 2.2 0 .7 1.9 1 5.6 2.4 5.6s2-2.7 2.4-5.6c.4-2.8 1.9-4.3 1.9-7.1 0-2.4-1.4-4.3-3.8-4.3-1.9 0-2.9 1-4.9 1s-3-1-4.9-1z"></path></svg></span>
+        <span style="font-weight:700;font-size:17px;line-height:1.3">Clínica geral</span>
+        <span style="font-size:14px;color:#4A5E59;line-height:1.5;margin-top:auto">Check-up, limpeza e restaurações</span>
+      </a>
+      <a href="especialidades.html" class="card" style="text-decoration:none;color:#13302B;background:#F7F3EC;border:1px solid #ECE5D8;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px;min-height:196px">
+        <span style="width:52px;height:52px;border-radius:16px;background:#DCE8E1;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F5C50" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12.5c3-1.5 16-1.5 19 0"></path><rect x="4" y="9" width="4" height="5" rx="1.2"></rect><rect x="10" y="8.6" width="4" height="5" rx="1.2"></rect><rect x="16" y="9" width="4" height="5" rx="1.2"></rect></svg></span>
+        <span style="font-weight:700;font-size:17px;line-height:1.3">Ortodontia</span>
+        <span style="font-size:14px;color:#4A5E59;line-height:1.5;margin-top:auto">Aparelhos fixos e alinhadores</span>
+      </a>
+      <a href="especialidades.html" class="card" style="text-decoration:none;color:#13302B;background:#F7F3EC;border:1px solid #ECE5D8;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px;min-height:196px">
+        <span style="width:52px;height:52px;border-radius:16px;background:#DCE8E1;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F5C50" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5h9c0 2.5-1.5 4-4.5 4s-4.5-1.5-4.5-4z"></path><path d="M9 10h6M9.4 13h5.2M9.8 16h4.4M12 7.5v13"></path></svg></span>
+        <span style="font-weight:700;font-size:17px;line-height:1.3">Implantes</span>
+        <span style="font-size:14px;color:#4A5E59;line-height:1.5;margin-top:auto">Reposição fixa e natural</span>
+      </a>
+      <a href="especialidades.html" class="card" style="text-decoration:none;color:#13302B;background:#F7F3EC;border:1px solid #ECE5D8;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px;min-height:196px">
+        <span style="width:52px;height:52px;border-radius:16px;background:#DCE8E1;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F5C50" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5l1.7 5 5 1.7-5 1.7-1.7 5-1.7-5-5-1.7 5-1.7z"></path><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"></path></svg></span>
+        <span style="font-weight:700;font-size:17px;line-height:1.3">Estética dental</span>
+        <span style="font-size:14px;color:#4A5E59;line-height:1.5;margin-top:auto">Clareamento e facetas</span>
+      </a>
+      <a href="especialidades.html" class="card" style="text-decoration:none;color:#13302B;background:#F7F3EC;border:1px solid #ECE5D8;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px;min-height:196px">
+        <span style="width:52px;height:52px;border-radius:16px;background:#DCE8E1;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F5C50" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12.5" r="8"></circle><path d="M8.5 14.5c1.8 2.2 5.2 2.2 7 0M9.3 10.5h.01M14.7 10.5h.01M12 4.5c0-1.2 1-2 2-2"></path></svg></span>
+        <span style="font-weight:700;font-size:17px;line-height:1.3">Odontopediatria</span>
+        <span style="font-size:14px;color:#4A5E59;line-height:1.5;margin-top:auto">Primeiros dentes, sem medo</span>
+      </a>
+      <a href="especialidades.html" class="card" style="text-decoration:none;color:#13302B;background:#F7F3EC;border:1px solid #ECE5D8;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px;min-height:196px">
+        <span style="width:52px;height:52px;border-radius:16px;background:#DCE8E1;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F5C50" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5c-2.4 0-3.8 1.9-3.8 4.3 0 2.8 1.5 4.3 1.9 7.1.4 2.9 1 5.6 2.4 5.6s1.7-3.7 2.4-5.6c.3-.8 1.9-.8 2.2 0 .7 1.9 1 5.6 2.4 5.6s2-2.7 2.4-5.6c.4-2.8 1.9-4.3 1.9-7.1 0-2.4-1.4-4.3-3.8-4.3-1.9 0-2.9 1-4.9 1s-3-1-4.9-1z"></path><path d="M9.5 9.5v6M14.5 9.5v6"></path></svg></span>
+        <span style="font-weight:700;font-size:17px;line-height:1.3">Endodontia</span>
+        <span style="font-size:14px;color:#4A5E59;line-height:1.5;margin-top:auto">Tratamento de canal sem dor</span>
+      </a>
+    </div>
   </div>
-</header>
+</section>
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <div class="txt">
-        <span class="eyebrow">● Sorrisos saudáveis para toda a família</span>
-        <h1>Nós cuidamos do seu Sorriso.</h1>
-        <p class="lead">Temos os melhores equipamentos e profissionais qualificados. Venha sorrir com a gente — marque a sua avaliação.</p>
-        <div class="hero-cta">
-          <a class="btn primary" href="#agendar">Agende Sua Avaliação</a>
-          <a class="btn ghost" href="#especialidades">Especialidades</a>
-        </div>
-        <div class="trust">
-          <div><div class="n">+12</div><small>anos de experiência*</small></div>
-          <div><div class="n">+8 mil</div><small>pacientes atendidos*</small></div>
-          <div><div class="n">4,9★</div><small>avaliação média*</small></div>
-        </div>
-      </div>
-      <div class="media" role="img" aria-label="Paciente sorrindo em atendimento odontológico"></div>
+<!-- POR QUE -->
+<section aria-labelledby="pq-t">
+  <div class="pad-s" style="max-width:1240px;margin:0 auto;padding:104px 32px;display:flex;flex-wrap:wrap;gap:56px">
+    <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:20px">
+      <p style="margin:0;font-size:13px;font-weight:700;letter-spacing:0.16em;color:#1F5C50">POR QUE A INOVARE</p>
+      <h2 id="pq-t" class="serif" style="margin:0;font-size:clamp(36px,4.4vw,56px);line-height:1.05">Tecnologia de ponta, com o cuidado de sempre.</h2>
+      <p style="margin:0;color:#3E524D;font-size:17px">Você sai de cada consulta sabendo o que foi feito, por quê, e quais são os próximos passos — com orçamento por escrito e sem surpresas.</p>
+      <a href="clinica.html" class="lnk" style="font-weight:700;color:#1F5C50">Conheça a clínica <span class="arw" aria-hidden="true">→</span></a>
     </div>
-  </section>
-
-  <section id="especialidades">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="kick">Especialidades</span>
-        <h2>Tudo o que seu sorriso precisa, num só lugar</h2>
-        <p>Da consulta de rotina aos tratamentos mais avançados, com profissionais especializados em cada área.</p>
+    <div style="flex:2 1 560px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
+      <div class="card" style="background:#FFFFFF;border:1px solid #ECE5D8;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F5C50" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
+        <h3 style="margin:0;font-size:19px">Biossegurança rastreável</h3>
+        <p style="margin:0;font-size:15px;color:#4A5E59">Instrumentais esterilizados em autoclave classe B, com selo e lote registrados no seu prontuário.</p>
       </div>
-      <div class="grid cols-3">
-        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c-3-3-7-2-8 1-1.3 3.5.2 8 2 11 .7 1.3 1.3 2.5 2 2.5s1-1.2 1.5-2.5"/><path d="M12 4c3-3 7-2 8 1 1.3 3.5-.2 8-2 11"/></svg></div><h3>Clínica geral</h3><p>Avaliações, limpeza, restaurações e prevenção para manter a saúde bucal em dia.</p></div>
-        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 8v8M20 8v8M8 8v8M12 8v8M16 8v8"/></svg></div><h3>Ortodontia</h3><p>Aparelhos fixos e alinhadores transparentes para um sorriso alinhado.</p></div>
-        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 7l5-4 5 4M9 12h6M8 17h8"/></svg></div><h3>Implantes</h3><p>Reposição de dentes com implantes de titânio e próteses sob medida.</p></div>
-        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5.6L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.6-1.4z"/></svg></div><h3>Estética dental</h3><p>Clareamento, lentes de contato e facetas para harmonizar o sorriso.</p></div>
-        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="4"/><path d="M5 20c1.5-4 4-6 7-6s5.5 2 7 6"/></svg></div><h3>Odontopediatria</h3><p>Atendimento lúdico e acolhedor para o sorriso das crianças.</p></div>
-        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3 0-5 2-5 5 0 4 5 13 5 13s5-9 5-13c0-3-2-5-5-5z"/><circle cx="12" cy="8" r="1.6"/></svg></div><h3>Endodontia</h3><p>Tratamento de canal com tecnologia que torna o procedimento mais rápido e confortável.</p></div>
+      <div class="card" style="background:#FFFFFF;border:1px solid #ECE5D8;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F5C50" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2.5"></rect><path d="M8 20h8M12 16v4M7 11l3-3 2 2 4-4"></path></svg>
+        <h3 style="margin:0;font-size:19px">Diagnóstico digital</h3>
+        <p style="margin:0;font-size:15px;color:#4A5E59">Escaneamento intraoral 3D e radiografia digital com até 80% menos radiação.</p>
+      </div>
+      <div class="card" style="background:#FFFFFF;border:1px solid #ECE5D8;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F5C50" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg>
+        <h3 style="margin:0;font-size:19px">Horários flexíveis</h3>
+        <p style="margin:0;font-size:15px;color:#4A5E59">Atendimento até as 20h durante a semana e aos sábados pela manhã. Confirmação por WhatsApp.</p>
+      </div>
+      <div class="card" style="background:#FFFFFF;border:1px solid #ECE5D8;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F5C50" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"></rect><path d="M3 10.5h18M7 15h4"></path></svg>
+        <h3 style="margin:0;font-size:19px">Planos e convênios</h3>
+        <p style="margin:0;font-size:15px;color:#4A5E59">Aceitamos os principais convênios odontológicos e parcelamos tratamentos particulares em até 12x.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="equipe" class="team">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="kick">Nossa equipe</span>
-        <h2>Profissionais que você pode confiar</h2>
-        <p>Especialistas dedicados a oferecer o melhor cuidado em cada atendimento.</p>
+<!-- EQUIPE -->
+<section aria-labelledby="eq-t" style="background:#DCE8E1">
+  <div class="pad-s" style="max-width:1240px;margin:0 auto;padding:96px 32px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px">
+      <div style="max-width:620px">
+        <p style="margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:0.16em;color:#1F5C50">EQUIPE</p>
+        <h2 id="eq-t" class="serif" style="margin:0;font-size:clamp(36px,4.4vw,56px);line-height:1.05">Especialistas que gostam de explicar.</h2>
       </div>
-      <div class="grid cols-4">
-        <div class="member"><div class="avatar"><svg viewBox="0 0 96 96"><rect width="96" height="96" fill="#e9ecf8"/><circle cx="48" cy="38" r="18" fill="#1b2a78"/><path d="M18 90c3-18 15-26 30-26s27 8 30 26z" fill="#131f54"/></svg></div><h3>Dra. Helena Martins</h3><div class="role">Ortodontia</div><div class="cro">CRO-UF 00000 (exemplo)</div></div>
-        <div class="member"><div class="avatar"><svg viewBox="0 0 96 96"><rect width="96" height="96" fill="#e9ecf8"/><circle cx="48" cy="38" r="18" fill="#1b2a78"/><path d="M18 90c3-18 15-26 30-26s27 8 30 26z" fill="#131f54"/></svg></div><h3>Dr. Rafael Souza</h3><div class="role">Implantodontia</div><div class="cro">CRO-UF 00000 (exemplo)</div></div>
-        <div class="member"><div class="avatar"><svg viewBox="0 0 96 96"><rect width="96" height="96" fill="#e9ecf8"/><circle cx="48" cy="38" r="18" fill="#1b2a78"/><path d="M18 90c3-18 15-26 30-26s27 8 30 26z" fill="#131f54"/></svg></div><h3>Dra. Camila Nunes</h3><div class="role">Estética dental</div><div class="cro">CRO-UF 00000 (exemplo)</div></div>
-        <div class="member"><div class="avatar"><svg viewBox="0 0 96 96"><rect width="96" height="96" fill="#e9ecf8"/><circle cx="48" cy="38" r="18" fill="#1b2a78"/><path d="M18 90c3-18 15-26 30-26s27 8 30 26z" fill="#131f54"/></svg></div><h3>Dr. Pedro Lima</h3><div class="role">Odontopediatria</div><div class="cro">CRO-UF 00000 (exemplo)</div></div>
-      </div>
+      <a href="equipe.html" class="btn btn-g" style="display:inline-flex;align-items:center;height:50px;padding:0 24px;border-radius:999px;border:1.5px solid #13302B;color:#13302B;font-weight:700">Conheça toda a equipe</a>
     </div>
-  </section>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+      <a href="equipe.html" class="card" style="text-decoration:none;color:#13302B;background:#F7F3EC;border:1px solid transparent;border-radius:28px;padding:12px 12px 24px;display:flex;flex-direction:column;gap:16px">
+        <div style="width:100%;aspect-ratio:4 / 3.6;border-radius:20px;overflow:hidden;background:#C9D9D0"><img class="slot-img" src="https://images.unsplash.com/photo-1650803075918-efbee311735d?w=560&h=504&q=80&auto=format&fit=crop&crop=faces" alt="Retrato da Dra. Helena Prado" loading="lazy"></div>
+        <div style="padding:0 12px;display:flex;flex-direction:column;gap:4px"><strong style="font-size:19px">Dra. Helena Prado</strong><span style="color:#1F5C50;font-weight:600;font-size:15px">Ortodontia · Diretora clínica</span><span style="font-size:13px;color:#4A5E59">CRO-SP 98.214 (fictício)</span></div>
+      </a>
+      <a href="equipe.html" class="card" style="text-decoration:none;color:#13302B;background:#F7F3EC;border:1px solid transparent;border-radius:28px;padding:12px 12px 24px;display:flex;flex-direction:column;gap:16px">
+        <div style="width:100%;aspect-ratio:4 / 3.6;border-radius:20px;overflow:hidden;background:#C9D9D0"><img class="slot-img" src="https://images.unsplash.com/photo-1667133295308-9ef24f71952e?w=560&h=504&q=80&auto=format&fit=crop&crop=faces" alt="Retrato do Dr. Rafael Moura" loading="lazy"></div>
+        <div style="padding:0 12px;display:flex;flex-direction:column;gap:4px"><strong style="font-size:19px">Dr. Rafael Moura</strong><span style="color:#1F5C50;font-weight:600;font-size:15px">Implantodontia</span><span style="font-size:13px;color:#4A5E59">CRO-SP 87.530 (fictício)</span></div>
+      </a>
+      <a href="equipe.html" class="card" style="text-decoration:none;color:#13302B;background:#F7F3EC;border:1px solid transparent;border-radius:28px;padding:12px 12px 24px;display:flex;flex-direction:column;gap:16px">
+        <div style="width:100%;aspect-ratio:4 / 3.6;border-radius:20px;overflow:hidden;background:#C9D9D0"><img class="slot-img" src="https://images.unsplash.com/photo-1673865641073-4479f93a7776?w=560&h=504&q=80&auto=format&fit=crop&crop=faces" alt="Retrato da Dra. Camila Okada" loading="lazy"></div>
+        <div style="padding:0 12px;display:flex;flex-direction:column;gap:4px"><strong style="font-size:19px">Dra. Camila Okada</strong><span style="color:#1F5C50;font-weight:600;font-size:15px">Odontopediatria</span><span style="font-size:13px;color:#4A5E59">CRO-SP 112.406 (fictício)</span></div>
+      </a>
+    </div>
+  </div>
+</section>
 
-  <section id="clinica">
-    <div class="wrap">
-      <div class="why">
-        <div class="sec-head">
-          <span class="kick">A Clínica</span>
-          <h2>Um cuidado diferente do começo ao fim</h2>
-          <p>Estrutura moderna e atendimento pensado para a sua tranquilidade.</p>
-        </div>
-        <div class="grid cols-3">
-          <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Biossegurança</h3><p>Protocolos rigorosos de esterilização e higiene em todos os ambientes.</p></div>
-          <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><h3>Horários flexíveis</h3><p>Atendimento em horário estendido e aos sábados, com agendamento online.</p></div>
-          <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Planos facilitados</h3><p>Parcelamento e principais convênios para o tratamento caber no seu orçamento.</p></div>
-        </div>
+<!-- DEPOIMENTOS -->
+<section aria-labelledby="dp-t">
+  <div class="pad-s" style="max-width:1240px;margin:0 auto;padding:104px 32px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px">
+      <div style="max-width:620px">
+        <p style="margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:0.16em;color:#1F5C50">DEPOIMENTOS</p>
+        <h2 id="dp-t" class="serif" style="margin:0;font-size:clamp(36px,4.4vw,56px);line-height:1.05">Quem senta na nossa cadeira, volta sorrindo.</h2>
       </div>
+      <div style="display:flex;align-items:center;gap:14px"><strong class="serif" style="font-size:52px;line-height:1">4,9</strong><span style="font-size:14px;color:#4A5E59;line-height:1.4"><span style="color:#1F5C50;letter-spacing:2px" aria-label="5 de 5 estrelas">★★★★★</span><br>1.280 avaliações</span></div>
     </div>
-  </section>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+      <figure class="card" style="margin:0;background:#FFFFFF;border:1px solid #ECE5D8;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:20px">
+        <span style="color:#1F5C50;letter-spacing:3px" aria-label="5 de 5 estrelas">★★★★★</span>
+        <blockquote style="margin:0;font-size:17px;line-height:1.6">“Tinha pavor de dentista desde criança. A Dra. Helena me mostrou cada etapa no monitor antes de começar. Terminei o tratamento com alinhadores e hoje sorrio nas fotos.”</blockquote>
+        <figcaption style="margin-top:auto;display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="width:44px;height:44px;border-radius:50%;background:#D9F26B;display:flex;align-items:center;justify-content:center;font-weight:800">MC</span><span style="line-height:1.35"><strong>Mariana Costa</strong><br><span style="font-size:14px;color:#4A5E59">Ortodontia · alinhadores</span></span></figcaption>
+      </figure>
+      <figure class="card" style="margin:0;background:#13302B;color:#F7F3EC;border:1px solid #13302B;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:20px">
+        <span style="color:#D9F26B;letter-spacing:3px" aria-label="5 de 5 estrelas">★★★★★</span>
+        <blockquote class="serif" style="margin:0;font-size:27px;line-height:1.25">“Coloquei dois implantes e não senti nada. O pós-operatório foi acompanhado por mensagem, todos os dias.”</blockquote>
+        <figcaption style="margin-top:auto;display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="width:44px;height:44px;border-radius:50%;background:#1F5C50;display:flex;align-items:center;justify-content:center;font-weight:800">JA</span><span style="line-height:1.35"><strong>José Antunes, 64</strong><br><span style="font-size:14px;color:#C9D8D1">Implantes</span></span></figcaption>
+      </figure>
+      <figure class="card" style="margin:0;background:#FFFFFF;border:1px solid #ECE5D8;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:20px">
+        <span style="color:#1F5C50;letter-spacing:3px" aria-label="5 de 5 estrelas">★★★★★</span>
+        <blockquote style="margin:0;font-size:17px;line-height:1.6">“Meu filho de 5 anos pede para voltar. A sala infantil e a paciência da Dra. Camila fizeram toda a diferença na primeira consulta dele.”</blockquote>
+        <figcaption style="margin-top:auto;display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="width:44px;height:44px;border-radius:50%;background:#DCE8E1;display:flex;align-items:center;justify-content:center;font-weight:800">PR</span><span style="line-height:1.35"><strong>Patrícia Ramos</strong><br><span style="font-size:14px;color:#4A5E59">Odontopediatria · mãe do Theo</span></span></figcaption>
+      </figure>
+    </div>
+    <p style="margin:28px 0 0;text-align:center"><a href="depoimentos.html" class="lnk" style="font-weight:700;color:#1F5C50">Ler mais depoimentos <span class="arw" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
 
-  <section id="depoimentos" class="reviews">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="kick">Depoimentos</span>
-        <h2>Quem cuida do sorriso aqui, recomenda</h2>
-        <p>Avaliações ilustrativas, apenas para demonstração de layout.</p>
-      </div>
-      <div class="grid cols-3">
-        <div class="quote"><div class="stars">★★★★★</div><blockquote>“Atendimento impecável e sem dor. Saí com o sorriso e a autoestima renovados.” (exemplo)</blockquote><div class="who"><span class="dot">M</span><div><b>Mariana R.</b><small>Clareamento</small></div></div></div>
-        <div class="quote"><div class="stars">★★★★★</div><blockquote>“Equipe super atenciosa com as crianças. Meu filho adora ir ao dentista agora.” (exemplo)</blockquote><div class="who"><span class="dot">J</span><div><b>João P.</b><small>Odontopediatria</small></div></div></div>
-        <div class="quote"><div class="stars">★★★★★</div><blockquote>“Fiz meu implante e o resultado ficou natural. Recomendo de olhos fechados.” (exemplo)</blockquote><div class="who"><span class="dot">C</span><div><b>Cláudia M.</b><small>Implante</small></div></div></div>
-      </div>
+<!-- CTA FINAL -->
+<section aria-labelledby="cta-t" class="pad-s" style="padding:0 32px 104px">
+  <div class="on-dark" style="max-width:1240px;margin:0 auto;background:#1F5C50;border-radius:40px;padding:clamp(40px,6vw,80px);position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px">
+    <svg aria-hidden="true" width="420" height="420" viewBox="0 0 400 400" style="position:absolute;right:-90px;bottom:-190px"><path d="M60 200c40 90 240 90 280 0" stroke="#2B6E61" stroke-width="44" fill="none" stroke-linecap="round"></path></svg>
+    <div style="position:relative;flex:1 1 420px;min-width:0;color:#F7F3EC">
+      <h2 id="cta-t" class="serif" style="margin:0 0 14px;font-size:clamp(38px,5vw,64px);line-height:1.02">Sua avaliação começa com uma conversa.</h2>
+      <p style="margin:0;font-size:18px;color:#DCE8E1;max-width:520px">Consulta de avaliação com escaneamento 3D e plano de tratamento por escrito. Leva cerca de 50 minutos.</p>
     </div>
-  </section>
-
-  <section id="agendar">
-    <div class="wrap">
-      <div class="booking">
-        <div>
-          <span class="eyebrow">● Agende sua avaliação</span>
-          <h2 style="margin-top:14px">Dê o primeiro passo para o sorriso que você merece</h2>
-          <p>Preencha os dados e nossa equipe entra em contato para confirmar o melhor horário.</p>
-          <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Primeira avaliação sem compromisso</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Confirmação por WhatsApp</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Atendemos convênios e particulares</li>
-          </ul>
-        </div>
-        <form onsubmit="return mostrarDemo(event)">
-          <div class="row two">
-            <div><label for="nome">Nome</label><input id="nome" type="text" placeholder="Seu nome" required></div>
-            <div><label for="tel">Telefone</label><input id="tel" type="tel" placeholder="(00) 00000-0000" required></div>
-          </div>
-          <div class="row" style="margin-top:14px">
-            <div><label for="esp">Especialidade</label>
-              <select id="esp"><option>Clínica geral</option><option>Ortodontia</option><option>Implantes</option><option>Estética dental</option><option>Odontopediatria</option><option>Endodontia</option></select>
-            </div>
-          </div>
-          <div class="row two" style="margin-top:14px">
-            <div><label for="data">Data preferida</label><input id="data" type="date"></div>
-            <div><label for="turno">Turno</label><select id="turno"><option>Manhã</option><option>Tarde</option><option>Sábado</option></select></div>
-          </div>
-          <button class="btn primary" type="submit" style="width:100%;justify-content:center;margin-top:20px">Solicitar agendamento</button>
-          <p class="form-note" id="demoMsg">Formulário ilustrativo — não envia dados. Em produção, conecta ao WhatsApp/agenda da clínica.</p>
-        </form>
-      </div>
+    <div class="stack-s" style="position:relative;display:flex;flex-wrap:wrap;gap:12px">
+      <a href="contato.html" class="btn btn-a" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 30px;border-radius:999px;background:#D9F26B;color:#13302B;font-weight:800;font-size:17px">Agendar avaliação <span class="arw" aria-hidden="true">→</span></a>
+      <a href="https://wa.me/5511940028922" class="btn" style="display:inline-flex;align-items:center;justify-content:center;height:58px;padding:0 26px;border-radius:999px;border:1.5px solid #9DBDB0;color:#F7F3EC;font-weight:700;font-size:17px">Chamar no WhatsApp</a>
     </div>
-  </section>
+  </div>
+</section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="cols">
-      <div>
-        <div class="logo" style="color:#fff"><span class="txt" style="color:#fff">INOVARE<small>ODONTOLOGIA</small></span></div>
-        <p style="color:#9aa6d6;font-size:.9rem;max-width:34ch;margin-top:12px">Clínica odontológica com atendimento humanizado e tecnologia de ponta.</p>
-      </div>
-      <div><h4>A Clínica</h4><a href="#especialidades">Especialidades</a><a href="#equipe">Equipe</a><a href="#clinica">Diferenciais</a><a href="#depoimentos">Depoimentos</a></div>
-      <div><h4>Contato</h4><a href="#agendar">Agendar consulta</a><a href="tel:+550000000000">(00) 0000-0000 (exemplo)</a><a href="#">Rua Rio de Janeiro, 000 — RJ</a><a href="#">contato@exemplo.com.br</a></div>
-    </div>
-    <div class="fine">Conteúdo ilustrativo para demonstração de portfólio — Inovare Odontologia não é um estabelecimento real; nomes, dados de contato, profissionais e depoimentos são fictícios. Desenvolvido por Guilherme Vladmir.</div>
-  </div>
-</footer>
-
-<script>
-  function mostrarDemo(e){
-    e.preventDefault();
-    var m=document.getElementById('demoMsg');
-    m.textContent='✓ Em um site real, seu pedido seria enviado agora. Esta é uma demonstração — nenhum dado foi enviado.';
-    m.style.color='#d96f12';
-    return false;
-  }
-</script>
+<div id="site-footer"></div>
+</div>
+<script src="assets/site.js?v=1"></script>
 </body>
 </html>
