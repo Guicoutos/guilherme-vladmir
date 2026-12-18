@@ -8,7 +8,7 @@
     ['blog', 'Blog', 'blog.html'],
     ['contato', 'Contato', 'contato.html']
   ];
-  var WA = 'https://wa.me/5511940028922';
+  var WA = 'https://wa.me/';
   var active = document.body.getAttribute('data-page') || 'home';
 
   var logo = '<svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#1F5C50"></rect><path d="M10.5 18.5c3 6.8 16 6.8 19 0" stroke="#F7F3EC" stroke-width="2.8" stroke-linecap="round" fill="none"></path><circle cx="28" cy="12" r="3.4" fill="#D9F26B"></circle></svg>';
@@ -35,7 +35,7 @@
     '<div style="display:flex;align-items:center;gap:22px">' +
     '<span style="display:flex;align-items:center;gap:8px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D9F26B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Seg–sex 8h às 20h · Sáb 8h às 13h</span>' +
     '<span class="hide-s" style="display:flex;align-items:center;gap:8px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D9F26B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Rua das Acácias, 420 · Vila Mariana, São Paulo</span>' +
-    '</div><a href="tel:+551140028922" class="lnk hide-s" style="color:#F7F3EC;font-weight:600">(11) 4002-8922</a></div></div>' +
+    '</div><a href="tel:+551100000000" class="lnk hide-s" style="color:#F7F3EC;font-weight:600">(11) 0000-0000</a></div></div>' +
     '<div style="background:rgba(247,243,236,0.94);border-bottom:1px solid #E3DCCF;backdrop-filter:blur(10px)"><div class="pad-s" style="max-width:1240px;margin:0 auto;padding:0 32px;height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px">' +
     '<a href="index.html" aria-label="Inovare Odontologia — página inicial" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#13302B">' + logo +
     '<span style="display:flex;flex-direction:column;line-height:1"><span class="serif" style="font-size:31px;letter-spacing:-0.02em">inovare</span><span style="font-size:9.5px;font-weight:700;letter-spacing:0.3em;margin-top:3px;color:#1F5C50">ODONTOLOGIA</span></span></a>' +
@@ -49,7 +49,7 @@
     '<div class="nav-m" id="mobileMenu" style="display:none;flex-direction:column;background:#F7F3EC;border-bottom:1px solid #E3DCCF;padding:12px 20px 28px;gap:4px">' + mobileLinks +
     '<div style="display:flex;gap:10px;margin-top:16px"><a href="contato.html" class="btn btn-p" style="flex:1;height:52px;border-radius:999px;background:#1F5C50;color:#F7F3EC;font-weight:700;display:flex;align-items:center;justify-content:center">Agendar avaliação</a>' +
     '<a href="' + WA + '" aria-label="Conversar no WhatsApp" class="btn btn-a" style="width:52px;height:52px;border-radius:999px;background:#D9F26B;color:#13302B;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19z"></path><path d="M9 9.5c.5 2.6 2.4 4.6 5 5.2l1.2-1.4-2-1-1 .8c-1-.5-1.8-1.3-2.2-2.3l.8-1-1-2z"></path></svg></a></div>' +
-    '<p style="margin:14px 0 0;font-size:13px;color:#4A5E59">Seg–sex 8h às 20h · Sáb 8h às 13h · (11) 4002-8922</p></div></header>';
+    '<p style="margin:14px 0 0;font-size:13px;color:#4A5E59">Seg–sex 8h às 20h · Sáb 8h às 13h · (11) 0000-0000</p></div></header>';
 
   var soc = function (label, path) {
     return '<a href="#" aria-label="' + label + '" class="btn btn-a" style="width:44px;height:44px;border-radius:14px;background:#1F5C50;color:#F7F3EC;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' + path + '</svg></a>';
@@ -73,7 +73,7 @@
     '<a href="especialidades.html" class="lnk" style="color:#E7EFE9">Clínica geral</a><a href="especialidades.html" class="lnk" style="color:#E7EFE9">Ortodontia</a><a href="especialidades.html" class="lnk" style="color:#E7EFE9">Implantes</a><a href="especialidades.html" class="lnk" style="color:#E7EFE9">Estética dental</a><a href="especialidades.html" class="lnk" style="color:#E7EFE9">Odontopediatria</a><a href="especialidades.html" class="lnk" style="color:#E7EFE9">Endodontia</a></nav>' +
     '<div style="display:flex;flex-direction:column;gap:12px"><h2 style="margin:0 0 6px;font-size:12px;letter-spacing:0.16em;color:#D9F26B;font-weight:700">CONTATO</h2>' +
     '<p style="margin:0;color:#E7EFE9">Rua das Acácias, 420 — Vila Mariana<br>São Paulo, SP · 04117-000</p>' +
-    '<p style="margin:0"><a href="tel:+551140028922" class="lnk" style="color:#E7EFE9;font-weight:700">(11) 4002-8922</a><br><a href="' + WA + '" class="lnk" style="color:#E7EFE9">WhatsApp (11) 94002-8922</a></p>' +
+    '<p style="margin:0"><a href="tel:+551100000000" class="lnk" style="color:#E7EFE9;font-weight:700">(11) 0000-0000</a><br><a href="' + WA + '" class="lnk" style="color:#E7EFE9">WhatsApp (11) 90000-0000</a></p>' +
     '<p style="margin:0">Seg–sex 8h às 20h<br>Sábado 8h às 13h</p></div></div>' +
     '<div style="margin-top:56px;padding:24px 0 104px;border-top:1px solid #2A4A44;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:13px;color:#A9BEB6">' +
     '<span>© <span id="yr">2026</span> Inovare Odontologia · Resp. técnico: Dr. Rafael Moura — CRO-SP 00.000 (fictício)</span>' +
