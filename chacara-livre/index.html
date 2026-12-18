@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,6 +31,9 @@
   :focus-visible{outline:3px solid var(--ipe);outline-offset:2px;border-radius:6px}
   .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
 
+  /* bilíngue PT/EN */
+  html[lang="pt"] [data-en], html[lang="en"] [data-pt]{display:none !important}
+
   /* ---------- Cabeçalho ---------- */
   .topo{background:var(--mata);color:var(--branco)}
   .topo .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
@@ -41,6 +44,8 @@
   .link-topo:hover{background:rgba(255,255,255,.08);opacity:1}
   .btn-anunciar{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:var(--ipe);color:var(--mata);font-weight:700;font-size:15px;border:0;cursor:pointer}
   .btn-anunciar:hover{background:#EDC35A}
+  .lang{padding:9px 14px;border-radius:999px;font-weight:700;font-size:14px;border:1.5px solid rgba(255,255,255,.4);background:none;color:var(--branco);cursor:pointer}
+  .lang:hover{border-color:var(--branco)}
 
   /* ---------- Hero ---------- */
   .hero{position:relative;background:var(--mata);color:var(--branco);overflow:hidden}
@@ -188,12 +193,13 @@
       Chácara Livre
     </a>
     <nav class="acoes" aria-label="Conta">
-      <a href="#" class="link-topo">Entrar</a>
-      <a href="#" class="link-topo">Criar conta</a>
+      <a href="#" class="link-topo"><span data-pt="">Entrar</span><span data-en="">Sign in</span></a>
+      <a href="#" class="link-topo"><span data-pt="">Criar conta</span><span data-en="">Create account</span></a>
       <a href="#" class="btn-anunciar" aria-label="Anunciar minha propriedade">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        <span class="txt-longo">Anunciar minha propriedade</span>
+        <span class="txt-longo"><span data-pt="">Anunciar minha propriedade</span><span data-en="">List my property</span></span>
       </a>
+      <button class="lang" id="langBtn" type="button" aria-label="Switch language"><span data-pt="">EN</span><span data-en="">PT</span></button>
     </nav>
   </div>
 </header>
@@ -201,34 +207,34 @@
 <!-- ================= HERO + BUSCA ================= -->
 <section class="hero">
   <div class="wrap">
-    <h1>Chácaras, sítios e ranchos para descansar ou celebrar.</h1>
-    <p class="sub">Busque por cidade ou região, escolha as datas e compare espaços com piscina, churrasqueira e área para eventos.</p>
+    <h1><span data-pt="">Chácaras, sítios e ranchos para descansar ou celebrar.</span><span data-en="">Country houses, farms, and ranches to relax or celebrate.</span></h1>
+    <p class="sub"><span data-pt="">Busque por cidade ou região, escolha as datas e compare espaços com piscina, churrasqueira e área para eventos.</span><span data-en="">Search by city or region, pick your dates, and compare venues with pools, BBQ areas, and event space.</span></p>
 
     <!-- Formulário pronto para GET /api/propriedades?destino=&entrada=&saida=&pessoas= -->
     <form class="busca" role="search" action="#" onsubmit="return false" data-endpoint="/api/propriedades">
       <div class="campo destino">
-        <label for="destino">Destino</label>
-        <input id="destino" name="destino" type="text" placeholder="Cidade, estado ou região" autocomplete="off">
+        <label for="destino"><span data-pt="">Destino</span><span data-en="">Destination</span></label>
+        <input id="destino" name="destino" type="text" data-ph-pt="Cidade, estado ou região" data-ph-en="City, state, or region" autocomplete="off">
       </div>
       <div class="campo">
-        <label for="entrada">Entrada</label>
+        <label for="entrada"><span data-pt="">Entrada</span><span data-en="">Check-in</span></label>
         <input id="entrada" name="entrada" type="date">
       </div>
       <div class="campo">
-        <label for="saida">Saída</label>
+        <label for="saida"><span data-pt="">Saída</span><span data-en="">Check-out</span></label>
         <input id="saida" name="saida" type="date">
       </div>
       <div class="campo">
-        <label id="lbl-pessoas">Pessoas</label>
+        <label id="lbl-pessoas"><span data-pt="">Pessoas</span><span data-en="">Guests</span></label>
         <div class="contador" role="group" aria-labelledby="lbl-pessoas">
           <button type="button" data-delta="-1" aria-label="Diminuir pessoas">−</button>
-          <output id="pessoas" name="pessoas" aria-live="polite">10 pessoas</output>
+          <output id="pessoas" name="pessoas" aria-live="polite" data-n="10">10 pessoas</output>
           <button type="button" data-delta="1" aria-label="Aumentar pessoas">+</button>
         </div>
       </div>
       <button class="btn-buscar" type="submit">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        Buscar
+        <span data-pt="">Buscar</span><span data-en="">Search</span>
       </button>
     </form>
   </div>
@@ -269,80 +275,80 @@
 <nav class="categorias" aria-label="Categorias">
   <div class="wrap" id="lista-categorias">
     <button class="cat" aria-pressed="true" data-cat="hospedagem">
-      <svg viewBox="0 0 24 24"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>Hospedagem</button>
+      <svg viewBox="0 0 24 24"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg><span data-pt="">Hospedagem</span><span data-en="">Stays</span></button>
     <button class="cat" aria-pressed="false" data-cat="fim-de-semana">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Finais de semana</button>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-pt="">Finais de semana</span><span data-en="">Weekends</span></button>
     <button class="cat" aria-pressed="false" data-cat="temporada">
-      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Temporadas</button>
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-pt="">Temporadas</span><span data-en="">Seasonal</span></button>
     <button class="cat" aria-pressed="false" data-cat="festas">
-      <svg viewBox="0 0 24 24"><path d="M4 20 9 7l8 8-13 5Z"/><path d="M14 4c1 1 1 2 0 3M19 9c-1-1-2-1-3 0M17 3l.5.5M21 7l.5.5"/></svg>Festas</button>
+      <svg viewBox="0 0 24 24"><path d="M4 20 9 7l8 8-13 5Z"/><path d="M14 4c1 1 1 2 0 3M19 9c-1-1-2-1-3 0M17 3l.5.5M21 7l.5.5"/></svg><span data-pt="">Festas</span><span data-en="">Parties</span></button>
     <button class="cat" aria-pressed="false" data-cat="casamentos">
-      <svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 4h4l-2 3z"/></svg>Casamentos</button>
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 4h4l-2 3z"/></svg><span data-pt="">Casamentos</span><span data-en="">Weddings</span></button>
     <button class="cat" aria-pressed="false" data-cat="eventos">
-      <svg viewBox="0 0 24 24"><path d="M2 20 12 4l10 16Z"/><path d="M12 4v16M8 20l4-6 4 6"/></svg>Eventos</button>
+      <svg viewBox="0 0 24 24"><path d="M2 20 12 4l10 16Z"/><path d="M12 4v16M8 20l4-6 4 6"/></svg><span data-pt="">Eventos</span><span data-en="">Events</span></button>
   </div>
 </nav>
 
 <!-- ================= FILTROS + RESULTADOS ================= -->
 <main class="wrap conteudo">
   <aside class="filtros" aria-label="Filtros">
-    <h2>Filtros</h2>
+    <h2><span data-pt="">Filtros</span><span data-en="">Filters</span></h2>
 
     <div class="grupo">
-      <h3>Preço por diária</h3>
+      <h3><span data-pt="">Preço por diária</span><span data-en="">Price per night</span></h3>
       <div class="faixa">
-        <label>Mínimo<input type="text" inputmode="numeric" value="R$ 200" aria-label="Preço mínimo"></label>
-        <label>Máximo<input type="text" inputmode="numeric" value="R$ 2.500" aria-label="Preço máximo"></label>
+        <label><span data-pt="">Mínimo</span><span data-en="">Min</span><input type="text" inputmode="numeric" value="R$ 200" aria-label="Preço mínimo"></label>
+        <label><span data-pt="">Máximo</span><span data-en="">Max</span><input type="text" inputmode="numeric" value="R$ 2.500" aria-label="Preço máximo"></label>
       </div>
       <input type="range" min="200" max="5000" value="2500" aria-label="Ajustar preço máximo">
     </div>
 
     <div class="grupo">
-      <h3>Comodidades</h3>
+      <h3><span data-pt="">Comodidades</span><span data-en="">Amenities</span></h3>
       <div class="chips" data-filtro="comodidades">
-        <button class="chip" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M7 15V5a2 2 0 0 1 4 0M13 15V5a2 2 0 0 1 4 0M7 9h6"/></svg>Piscina</button>
-        <button class="chip" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10h16l-2 5H6zM8 15l-2 6M16 15l2 6M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/></svg>Churrasqueira</button>
-        <button class="chip" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="10" r="2"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="19" cy="10" r="2"/><path d="M8 18c0-3 2-6 4-6s4 3 4 6c0 2-2 2-4 1-2 1-4 1-4-1Z"/></svg>Aceita animais</button>
-        <button class="chip" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 20 12 4l10 16Z"/><path d="M12 4v16"/></svg>Permite eventos</button>
+        <button class="chip" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M7 15V5a2 2 0 0 1 4 0M13 15V5a2 2 0 0 1 4 0M7 9h6"/></svg><span data-pt="">Piscina</span><span data-en="">Pool</span></button>
+        <button class="chip" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10h16l-2 5H6zM8 15l-2 6M16 15l2 6M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/></svg><span data-pt="">Churrasqueira</span><span data-en="">BBQ area</span></button>
+        <button class="chip" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="10" r="2"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="19" cy="10" r="2"/><path d="M8 18c0-3 2-6 4-6s4 3 4 6c0 2-2 2-4 1-2 1-4 1-4-1Z"/></svg><span data-pt="">Aceita animais</span><span data-en="">Pet-friendly</span></button>
+        <button class="chip" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 20 12 4l10 16Z"/><path d="M12 4v16"/></svg><span data-pt="">Permite eventos</span><span data-en="">Events allowed</span></button>
       </div>
     </div>
 
     <div class="grupo">
-      <h3>Quartos</h3>
+      <h3><span data-pt="">Quartos</span><span data-en="">Bedrooms</span></h3>
       <div class="seg" data-filtro="quartos">
-        <button aria-pressed="true">Todos</button><button aria-pressed="false">2+</button><button aria-pressed="false">3+</button><button aria-pressed="false">4+</button><button aria-pressed="false">6+</button>
+        <button aria-pressed="true"><span data-pt="">Todos</span><span data-en="">All</span></button><button aria-pressed="false">2+</button><button aria-pressed="false">3+</button><button aria-pressed="false">4+</button><button aria-pressed="false">6+</button>
       </div>
     </div>
 
     <div class="grupo">
-      <h3>Capacidade</h3>
+      <h3><span data-pt="">Capacidade</span><span data-en="">Capacity</span></h3>
       <div class="chips" data-filtro="capacidade" data-unico>
-        <button class="chip" aria-pressed="false">Até 10</button>
-        <button class="chip" aria-pressed="true">11 a 30</button>
-        <button class="chip" aria-pressed="false">31 a 80</button>
-        <button class="chip" aria-pressed="false">Mais de 80</button>
+        <button class="chip" aria-pressed="false"><span data-pt="">Até 10</span><span data-en="">Up to 10</span></button>
+        <button class="chip" aria-pressed="true"><span data-pt="">11 a 30</span><span data-en="">11 to 30</span></button>
+        <button class="chip" aria-pressed="false"><span data-pt="">31 a 80</span><span data-en="">31 to 80</span></button>
+        <button class="chip" aria-pressed="false"><span data-pt="">Mais de 80</span><span data-en="">Over 80</span></button>
       </div>
     </div>
 
     <div class="grupo">
-      <button class="limpar" type="button">Limpar filtros</button>
+      <button class="limpar" type="button"><span data-pt="">Limpar filtros</span><span data-en="">Clear filters</span></button>
     </div>
   </aside>
 
   <section aria-labelledby="titulo-res">
     <div class="res-topo">
-      <h2 id="titulo-res">Espaços disponíveis</h2>
+      <h2 id="titulo-res"><span data-pt="">Espaços disponíveis</span><span data-en="">Available spaces</span></h2>
       <select aria-label="Ordenar resultados">
-        <option>Mais relevantes</option>
-        <option>Menor preço</option>
-        <option>Maior capacidade</option>
-        <option>Melhor avaliados</option>
+        <option data-pt="">Mais relevantes</option><option data-en="" hidden>Most relevant</option>
+        <option data-pt="">Menor preço</option><option data-en="" hidden>Lowest price</option>
+        <option data-pt="">Maior capacidade</option><option data-en="" hidden>Largest capacity</option>
+        <option data-pt="">Melhor avaliados</option><option data-en="" hidden>Top rated</option>
       </select>
     </div>
 
     <div class="aviso" role="note">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
-      <div>Os cards abaixo são modelos de layout, não propriedades reais. Na versão final eles serão preenchidos pelos anúncios cadastrados no banco de dados.</div>
+      <div><span data-pt="">Os cards abaixo são modelos de layout, não propriedades reais. Na versão final eles serão preenchidos pelos anúncios cadastrados no banco de dados.</span><span data-en="">The cards below are layout mock-ups, not real properties. In the final version they'll be filled with listings from the database.</span></div>
     </div>
 
     <div class="grade" id="grade" aria-live="polite"></div>
@@ -353,16 +359,16 @@
 <section class="proposta" aria-labelledby="titulo-prop">
   <div class="wrap">
     <div>
-      <h2 id="titulo-prop">Estrutura pensada para crescer</h2>
-      <p>Esta tela já separa interface e dados. Cada parte se conecta a um módulo do back-end quando ele estiver pronto, sem refazer o layout.</p>
+      <h2 id="titulo-prop"><span data-pt="">Estrutura pensada para crescer</span><span data-en="">Built to grow</span></h2>
+      <p><span data-pt="">Esta tela já separa interface e dados. Cada parte se conecta a um módulo do back-end quando ele estiver pronto, sem refazer o layout.</span><span data-en="">This screen already separates interface from data. Each part connects to a back-end module when it's ready, with no need to rebuild the layout.</span></p>
     </div>
     <div class="modulos">
-      <div class="mod"><b>Banco de dados</b><span>Cards renderizados a partir de JSON, no formato que a API <code>/api/propriedades</code> vai devolver.</span></div>
-      <div class="mod"><b>Anúncios</b><span>Botão “Anunciar minha propriedade” leva ao cadastro do anfitrião, com fotos e comodidades.</span></div>
-      <div class="mod"><b>Disponibilidade</b><span>Campos de entrada e saída prontos para consultar o calendário de cada chácara.</span></div>
-      <div class="mod"><b>Reservas</b><span>“Ver detalhes” abre a página da propriedade com o pedido de reserva.</span></div>
-      <div class="mod"><b>Pagamentos</b><span>Checkout preparado para Pix e cartão via gateway (ex.: Mercado Pago ou Stripe).</span></div>
-      <div class="mod"><b>Responsivo</b><span>Mesmo layout se adapta a computador, tablet e celular.</span></div>
+      <div class="mod"><b><span data-pt="">Banco de dados</span><span data-en="">Database</span></b><span><span data-pt="">Cards renderizados a partir de JSON, no formato que a API <code>/api/propriedades</code> vai devolver.</span><span data-en="">Cards rendered from JSON, in the format the <code>/api/propriedades</code> API will return.</span></span></div>
+      <div class="mod"><b><span data-pt="">Anúncios</span><span data-en="">Listings</span></b><span><span data-pt="">Botão “Anunciar minha propriedade” leva ao cadastro do anfitrião, com fotos e comodidades.</span><span data-en="">The “List my property” button leads to host sign-up, with photos and amenities.</span></span></div>
+      <div class="mod"><b><span data-pt="">Disponibilidade</span><span data-en="">Availability</span></b><span><span data-pt="">Campos de entrada e saída prontos para consultar o calendário de cada chácara.</span><span data-en="">Check-in and check-out fields ready to query each property's calendar.</span></span></div>
+      <div class="mod"><b><span data-pt="">Reservas</span><span data-en="">Bookings</span></b><span><span data-pt="">“Ver detalhes” abre a página da propriedade com o pedido de reserva.</span><span data-en="">“View details” opens the property page with the booking request.</span></span></div>
+      <div class="mod"><b><span data-pt="">Pagamentos</span><span data-en="">Payments</span></b><span><span data-pt="">Checkout preparado para Pix e cartão via gateway (ex.: Mercado Pago ou Stripe).</span><span data-en="">Checkout ready for Pix and card through a gateway (e.g., Mercado Pago or Stripe).</span></span></div>
+      <div class="mod"><b><span data-pt="">Responsivo</span><span data-en="">Responsive</span></b><span><span data-pt="">Mesmo layout se adapta a computador, tablet e celular.</span><span data-en="">The same layout adapts to desktop, tablet, and phone.</span></span></div>
     </div>
   </div>
 </section>
@@ -370,7 +376,7 @@
 <footer>
   <div class="wrap">
     <span>Chácara Livre</span>
-    <span>Protótipo ilustrativo da tela inicial</span>
+    <span><span data-pt="">Protótipo ilustrativo da tela inicial</span><span data-en="">Illustrative landing-screen prototype</span></span>
   </div>
 </footer>
 
@@ -381,13 +387,24 @@
    Formato esperado de cada item ↓
 ------------------------------------------------------------------- */
 const anuncios = [
-  { id:"exemplo-1", titulo:"Chácara com piscina", local:"Cidade, UF", diaria:850,  capacidade:20, quartos:4, nota:4.9, avaliacoes:0, comodidades:["Piscina","Churrasqueira","Wi-Fi"], cena:"piscina", categoria:"fim-de-semana" },
-  { id:"exemplo-2", titulo:"Sítio com lago e trilha", local:"Cidade, UF", diaria:620,  capacidade:12, quartos:3, nota:4.8, avaliacoes:0, comodidades:["Lago","Aceita animais","Fogão a lenha"], cena:"lago", categoria:"hospedagem" },
-  { id:"exemplo-3", titulo:"Espaço para casamentos", local:"Cidade, UF", diaria:3200, capacidade:150, quartos:5, nota:5.0, avaliacoes:0, comodidades:["Salão coberto","Estacionamento","Gerador"], cena:"tenda", categoria:"casamentos" },
-  { id:"exemplo-4", titulo:"Rancho à beira do rio", local:"Cidade, UF", diaria:540,  capacidade:15, quartos:3, nota:4.7, avaliacoes:0, comodidades:["Pesca","Churrasqueira","Redário"], cena:"rio", categoria:"temporada" },
-  { id:"exemplo-5", titulo:"Chácara para festas", local:"Cidade, UF", diaria:1400, capacidade:80, quartos:3, nota:4.8, avaliacoes:0, comodidades:["Piscina","Som liberado","Quiosque"], cena:"quiosque", categoria:"festas" },
-  { id:"exemplo-6", titulo:"Sítio no pomar", local:"Cidade, UF", diaria:480,  capacidade:10, quartos:2, nota:4.9, avaliacoes:0, comodidades:["Pomar","Aceita animais","Lareira"], cena:"pomar", categoria:"hospedagem" }
+  { id:"exemplo-1", titulo:"Chácara com piscina", titulo_en:"Country house with pool", local:"Cidade, UF", local_en:"City, ST", diaria:850,  capacidade:20, quartos:4, nota:4.9, avaliacoes:0, comodidades:["Piscina","Churrasqueira","Wi-Fi"], comodidades_en:["Pool","BBQ area","Wi-Fi"], cena:"piscina", categoria:"fim-de-semana" },
+  { id:"exemplo-2", titulo:"Sítio com lago e trilha", titulo_en:"Farm with lake and trail", local:"Cidade, UF", local_en:"City, ST", diaria:620,  capacidade:12, quartos:3, nota:4.8, avaliacoes:0, comodidades:["Lago","Aceita animais","Fogão a lenha"], comodidades_en:["Lake","Pet-friendly","Wood stove"], cena:"lago", categoria:"hospedagem" },
+  { id:"exemplo-3", titulo:"Espaço para casamentos", titulo_en:"Wedding venue", local:"Cidade, UF", local_en:"City, ST", diaria:3200, capacidade:150, quartos:5, nota:5.0, avaliacoes:0, comodidades:["Salão coberto","Estacionamento","Gerador"], comodidades_en:["Covered hall","Parking","Generator"], cena:"tenda", categoria:"casamentos" },
+  { id:"exemplo-4", titulo:"Rancho à beira do rio", titulo_en:"Riverside ranch", local:"Cidade, UF", local_en:"City, ST", diaria:540,  capacidade:15, quartos:3, nota:4.7, avaliacoes:0, comodidades:["Pesca","Churrasqueira","Redário"], comodidades_en:["Fishing","BBQ area","Hammock area"], cena:"rio", categoria:"temporada" },
+  { id:"exemplo-5", titulo:"Chácara para festas", titulo_en:"Party venue", local:"Cidade, UF", local_en:"City, ST", diaria:1400, capacidade:80, quartos:3, nota:4.8, avaliacoes:0, comodidades:["Piscina","Som liberado","Quiosque"], comodidades_en:["Pool","Music allowed","Gazebo"], cena:"quiosque", categoria:"festas" },
+  { id:"exemplo-6", titulo:"Sítio no pomar", titulo_en:"Farm in the orchard", local:"Cidade, UF", local_en:"City, ST", diaria:480,  capacidade:10, quartos:2, nota:4.9, avaliacoes:0, comodidades:["Pomar","Aceita animais","Lareira"], comodidades_en:["Orchard","Pet-friendly","Fireplace"], cena:"pomar", categoria:"hospedagem" }
 ];
+
+/* Textos de interface dependentes de idioma */
+const T = {
+  pt:{ selo:"Exemplo de anúncio", exemplo:"(exemplo)", porDiaria:"/ diária",
+       cap:(c,q)=>`Até ${c} pessoas, ${q} quartos`, verDetalhes:"Ver detalhes",
+       pessoas:n=>n + (n===1?" pessoa":" pessoas") },
+  en:{ selo:"Sample listing", exemplo:"(sample)", porDiaria:"/ night",
+       cap:(c,q)=>`Up to ${c} guests, ${q} bedrooms`, verDetalhes:"View details",
+       pessoas:n=>n + (n===1?" guest":" guests") }
+};
+const LANG = () => document.documentElement.getAttribute('lang')==='en' ? 'en' : 'pt';
 
 /* Ilustrações vetoriais no lugar das fotos (evita usar imagens de imóveis reais) */
 function cena(tipo, i){
@@ -423,31 +440,60 @@ function cena(tipo, i){
 const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
 
 function renderCards(lista){
-  document.getElementById("grade").innerHTML = lista.map((p,i)=>`
+  const t = T[LANG()], en = LANG()==='en';
+  document.getElementById("grade").innerHTML = lista.map((p,i)=>{
+    const titulo = en && p.titulo_en ? p.titulo_en : p.titulo;
+    const local = en && p.local_en ? p.local_en : p.local;
+    const comod = (en && p.comodidades_en ? p.comodidades_en : p.comodidades);
+    const nota = p.nota.toFixed(1).replace(".", en ? "." : ",");
+    return `
     <article class="card" data-id="${p.id}">
       <div class="foto">
         ${cena(p.cena,i)}
-        <span class="selo">Exemplo de anúncio</span>
-        <button class="fav" aria-pressed="false" aria-label="Salvar nos favoritos"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button>
+        <span class="selo">${t.selo}</span>
+        <button class="fav" aria-pressed="false" aria-label="${en?'Save to favorites':'Salvar nos favoritos'}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button>
       </div>
       <div class="corpo">
         <div class="linha1">
-          <h3 class="nome">${p.titulo}</h3>
-          <span class="nota" title="Avaliação de exemplo"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg>${p.nota.toFixed(1).replace(".",",")} <span>(exemplo)</span></span>
+          <h3 class="nome">${titulo}</h3>
+          <span class="nota"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg>${nota} <span>${t.exemplo}</span></span>
         </div>
-        <p class="local">${p.local}</p>
-        <ul class="comod">${p.comodidades.map(c=>`<li>${c}</li>`).join("")}</ul>
+        <p class="local">${local}</p>
+        <ul class="comod">${comod.map(c=>`<li>${c}</li>`).join("")}</ul>
         <div class="rodape-card">
           <div>
-            <div class="preco"><strong>${brl(p.diaria)}</strong> / diária</div>
-            <span class="cap">Até ${p.capacidade} pessoas, ${p.quartos} quartos</span>
+            <div class="preco"><strong>${brl(p.diaria)}</strong> ${t.porDiaria}</div>
+            <span class="cap">${t.cap(p.capacidade, p.quartos)}</span>
           </div>
-          <button class="btn-det" type="button">Ver detalhes</button>
+          <button class="btn-det" type="button">${t.verDetalhes}</button>
         </div>
       </div>
-    </article>`).join("");
+    </article>`;}).join("");
 }
+
+function setPessoas(n){
+  const out = document.getElementById("pessoas");
+  out.dataset.n = n;
+  out.textContent = T[LANG()].pessoas(n);
+}
+
+/* ----- IDIOMA ----- */
+(function(){
+  var root = document.documentElement;
+  function applyLang(l){ root.setAttribute('lang', l); try{localStorage.setItem('lang', l);}catch(e){}
+    document.querySelectorAll('[data-ph-'+l+']').forEach(el=>{ el.placeholder = el.getAttribute('data-ph-'+l); });
+    renderCards(anuncios); setPessoas(parseInt(document.getElementById('pessoas').dataset.n)||10);
+  }
+  var saved; try{ saved = localStorage.getItem('lang'); }catch(e){}
+  if(!saved){ saved = (navigator.language||'pt').toLowerCase().indexOf('en')===0 ? 'en' : 'pt'; }
+  root.setAttribute('lang', saved);
+  document.querySelectorAll('[data-ph-'+saved+']').forEach(el=>{ el.placeholder = el.getAttribute('data-ph-'+saved); });
+  var b = document.getElementById('langBtn');
+  if(b) b.addEventListener('click', function(){ applyLang(root.getAttribute('lang')==='pt'?'en':'pt'); });
+})();
+
 renderCards(anuncios);
+setPessoas(10);
 
 /* Interações básicas */
 document.addEventListener("click", e=>{
@@ -465,8 +511,8 @@ document.addEventListener("click", e=>{
   const d = e.target.closest("[data-delta]");
   if(d){
     const out = document.getElementById("pessoas");
-    const n = Math.max(1, parseInt(out.textContent) + Number(d.dataset.delta));
-    out.textContent = n + (n===1 ? " pessoa" : " pessoas");
+    const n = Math.max(1, (parseInt(out.dataset.n)||10) + Number(d.dataset.delta));
+    setPessoas(n);
   }
 });
 </script>

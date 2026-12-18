@@ -1,4 +1,6 @@
 /* Zeus Advogados — estilos compartilhados */
+html:not([lang="en"]) [data-en]{display:none !important}
+html[lang="en"] [data-pt]{display:none !important}
 *{box-sizing:border-box}
 body{margin:0;background:#F3F0E8;color:#141A17;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:16px;line-height:1.6}
 img{display:block;max-width:100%}
