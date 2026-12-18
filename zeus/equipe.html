@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equipe — Zeus Advogados</title>
+<meta name="description" content="Conheça os advogados e consultores do Zeus Advogados. Cada cliente tem um responsável com nome e telefone direto. Demonstração de portfólio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.zchip{transition:background-color .2s,color .2s,border-color .2s;height:44px;padding:0 18px;background:transparent;color:#141A17;border:1px solid #B9B2A2;font:500 14px 'Hanken Grotesk',sans-serif;cursor:pointer}
+.zchip:hover{border-color:#141A17}
+.zchip[aria-pressed="true"]{background:#141A17;color:#F3F0E8;border-color:#141A17}
+.zcard{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.zcard:hover{transform:translateY(-3px)}.zcard:hover .zname{color:#9A4A26}
+</style>
+</head>
+<body data-page="equipe">
+<div id="site-header"></div>
+<main>
+  <section style="max-width:1280px;margin:0 auto;padding:clamp(48px,7vw,96px) clamp(20px,4vw,40px) 48px;display:flex;flex-direction:column;gap:28px">
+    <nav aria-label="Você está em" style="font-size:14px;color:#565D58"><a href="index.html" class="zn" style="color:#565D58">Início</a> <span aria-hidden="true">/</span> Equipe</nav>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 64px">
+      <h1 class="serif" style="margin:0;font-size:clamp(44px,6.4vw,92px);line-height:1;letter-spacing:-.02em">Pessoas, <em style="color:#1D3A2F">não protocolos.</em></h1>
+      <p style="margin:0;font-size:18px;line-height:1.65;color:#3B423E;max-width:460px">Cada cliente tem um advogado responsável, com nome e telefone direto. Conheça quem está por trás de cada área.</p>
+    </div>
+    <div id="teamFilter" role="group" aria-label="Filtrar por área" style="display:flex;flex-wrap:wrap;gap:8px;padding-top:24px;border-top:1px solid #141A17">
+      <button type="button" class="zchip" data-filter="all" aria-pressed="true">Todos</button>
+      <button type="button" class="zchip" data-filter="trabalhista" aria-pressed="false">Trabalhista</button>
+      <button type="button" class="zchip" data-filter="civil" aria-pressed="false">Civil</button>
+      <button type="button" class="zchip" data-filter="empresarial" aria-pressed="false">Empresarial</button>
+      <button type="button" class="zchip" data-filter="familia" aria-pressed="false">Família</button>
+      <button type="button" class="zchip" data-filter="tributario" aria-pressed="false">Tributário</button>
+      <button type="button" class="zchip" data-filter="previdenciario" aria-pressed="false">Previdenciário</button>
+    </div>
+  </section>
+
+  <section aria-label="Advogados" style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,40px) clamp(64px,8vw,104px)">
+    <div id="teamGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:48px 24px">
+      <a href="contato.html" class="zcard" data-cat="empresarial" style="display:flex;flex-direction:column;gap:16px;color:#141A17;text-decoration:none"><div style="width:100%;aspect-ratio:4 / 5;overflow:hidden;background:#D8D2C4"><img class="slot-img" src="https://images.unsplash.com/photo-1604904612715-47bf9d9bc670?w=432&h=540&q=80&auto=format&fit=crop&crop=faces" alt="Retrato de Helena Vasconcelos" loading="lazy"></div><span style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#9A4A26">Sócia-fundadora</span><span class="zname serif" style="font-size:26px;line-height:1.15;transition:color .2s">Helena Vasconcelos</span><span style="font-size:14px;color:#3B423E">Empresarial · Tributário</span><span style="font-size:13px;color:#565D58">OAB/SP 000.118 (fictício)</span><span style="font-size:15px;line-height:1.55;color:#3B423E;margin-top:6px">Mestre em Direito Tributário. Fundou o Zeus em 2008 e coordena as áreas de negócios.</span></span></a>
+      <a href="contato.html" class="zcard" data-cat="trabalhista" style="display:flex;flex-direction:column;gap:16px;color:#141A17;text-decoration:none"><div style="width:100%;aspect-ratio:4 / 5;overflow:hidden;background:#CFD6D1"><img class="slot-img" src="https://images.unsplash.com/photo-1718209881007-c0ecdfc00f9d?w=432&h=540&q=80&auto=format&fit=crop&crop=faces" alt="Retrato de Rafael Moura Antunes" loading="lazy"></div><span style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#9A4A26">Sócio</span><span class="zname serif" style="font-size:26px;line-height:1.15;transition:color .2s">Rafael Moura Antunes</span><span style="font-size:14px;color:#3B423E">Trabalhista</span><span style="font-size:13px;color:#565D58">OAB/SP 000.244 (fictício)</span><span style="font-size:15px;line-height:1.55;color:#3B423E;margin-top:6px">Quinze anos em contencioso trabalhista, do lado de empresas e de trabalhadores.</span></span></a>
+      <a href="contato.html" class="zcard" data-cat="familia" style="display:flex;flex-direction:column;gap:16px;color:#141A17;text-decoration:none"><div style="width:100%;aspect-ratio:4 / 5;overflow:hidden;background:#DCCFC4"><img class="slot-img" src="https://images.unsplash.com/photo-1585240975858-7264fd020798?w=432&h=540&q=80&auto=format&fit=crop&crop=faces" alt="Retrato de Camila Ferraz" loading="lazy"></div><span style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#9A4A26">Sócia</span><span class="zname serif" style="font-size:26px;line-height:1.15;transition:color .2s">Camila Ferraz</span><span style="font-size:14px;color:#3B423E">Família e Sucessões</span><span style="font-size:13px;color:#565D58">OAB/SP 000.361 (fictício)</span><span style="font-size:15px;line-height:1.55;color:#3B423E;margin-top:6px">Mediadora certificada. Prioriza acordos, sobretudo quando há crianças envolvidas.</span></span></a>
+      <a href="contato.html" class="zcard" data-cat="previdenciario" style="display:flex;flex-direction:column;gap:16px;color:#141A17;text-decoration:none"><div style="width:100%;aspect-ratio:4 / 5;overflow:hidden;background:#D3D0C6"><img class="slot-img" src="https://images.unsplash.com/photo-1676989880361-091e12efc056?w=432&h=540&q=80&auto=format&fit=crop&crop=faces" alt="Retrato de Tiago Nogueira Lins" loading="lazy"></div><span style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#9A4A26">Associado</span><span class="zname serif" style="font-size:26px;line-height:1.15;transition:color .2s">Tiago Nogueira Lins</span><span style="font-size:14px;color:#3B423E">Previdenciário</span><span style="font-size:13px;color:#565D58">OAB/SP 000.477 (fictício)</span><span style="font-size:15px;line-height:1.55;color:#3B423E;margin-top:6px">Especialista em planejamento de aposentadoria e revisões de benefício.</span></span></a>
+      <a href="contato.html" class="zcard" data-cat="civil" style="display:flex;flex-direction:column;gap:16px;color:#141A17;text-decoration:none"><div style="width:100%;aspect-ratio:4 / 5;overflow:hidden;background:#CFD6D1"><img class="slot-img" src="https://images.unsplash.com/photo-1573497161161-c3e73707e25c?w=432&h=540&q=80&auto=format&fit=crop&crop=faces" alt="Retrato de Beatriz Okada" loading="lazy"></div><span style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#9A4A26">Associada</span><span class="zname serif" style="font-size:26px;line-height:1.15;transition:color .2s">Beatriz Okada</span><span style="font-size:14px;color:#3B423E">Civil · Consumidor</span><span style="font-size:13px;color:#565D58">OAB/SP 000.529 (fictício)</span><span style="font-size:15px;line-height:1.55;color:#3B423E;margin-top:6px">Contratos e direito imobiliário, com foco em resolver antes de litigar.</span></span></a>
+      <a href="contato.html" class="zcard" data-cat="tributario" style="display:flex;flex-direction:column;gap:16px;color:#141A17;text-decoration:none"><div style="width:100%;aspect-ratio:4 / 5;overflow:hidden;background:#DCCFC4"><img class="slot-img" src="https://images.unsplash.com/photo-1534030347209-467a5b0ad3e6?w=432&h=540&q=80&auto=format&fit=crop&crop=faces" alt="Retrato de Lucas Andrade Pires" loading="lazy"></div><span style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#9A4A26">Associado</span><span class="zname serif" style="font-size:26px;line-height:1.15;transition:color .2s">Lucas Andrade Pires</span><span style="font-size:14px;color:#3B423E">Tributário</span><span style="font-size:13px;color:#565D58">OAB/SP 000.603 (fictício)</span><span style="font-size:15px;line-height:1.55;color:#3B423E;margin-top:6px">Defesa em autuações fiscais e recuperação de créditos tributários.</span></span></a>
+      <a href="contato.html" class="zcard" data-cat="trabalhista" style="display:flex;flex-direction:column;gap:16px;color:#141A17;text-decoration:none"><div style="width:100%;aspect-ratio:4 / 5;overflow:hidden;background:#D8D2C4"><img class="slot-img" src="https://images.unsplash.com/photo-1581065178047-8ee15951ede6?w=432&h=540&q=80&auto=format&fit=crop&crop=faces" alt="Retrato de Marina Sá Teles" loading="lazy"></div><span style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#9A4A26">Advogada</span><span class="zname serif" style="font-size:26px;line-height:1.15;transition:color .2s">Marina Sá Teles</span><span style="font-size:14px;color:#3B423E">Trabalhista empresarial</span><span style="font-size:13px;color:#565D58">OAB/SP 000.712 (fictício)</span><span style="font-size:15px;line-height:1.55;color:#3B423E;margin-top:6px">Compliance trabalhista, treinamentos de liderança e negociações sindicais.</span></span></a>
+      <a href="contato.html" class="zcard" data-cat="empresarial" style="display:flex;flex-direction:column;gap:16px;color:#141A17;text-decoration:none"><div style="width:100%;aspect-ratio:4 / 5;overflow:hidden;background:#D3D0C6"><img class="slot-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=432&h=540&q=80&auto=format&fit=crop&crop=faces" alt="Retrato de Otávio Rezende" loading="lazy"></div><span style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#9A4A26">Consultor sênior</span><span class="zname serif" style="font-size:26px;line-height:1.15;transition:color .2s">Otávio Rezende</span><span style="font-size:14px;color:#3B423E">Empresarial · Contratos</span><span style="font-size:13px;color:#565D58">OAB/SP 000.836 (fictício)</span><span style="font-size:15px;line-height:1.55;color:#3B423E;margin-top:6px">Três décadas estruturando contratos comerciais e operações societárias.</span></span></a>
+    </div>
+    <p id="teamEmpty" style="display:none;margin:32px 0 0;font-size:16px;color:#565D58">Nenhum advogado nesta área no momento.</p>
+  </section>
+
+  <section style="background:#EAE5D9">
+    <div style="max-width:1280px;margin:0 auto;padding:clamp(48px,6vw,80px) clamp(20px,4vw,40px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:10px;max-width:640px">
+        <h2 class="serif" style="margin:0;font-size:clamp(28px,3vw,40px);line-height:1.15">Quer trabalhar conosco?</h2>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#3B423E">Buscamos advogados e estagiários que valorizem clareza, rigor técnico e atendimento humano.</p>
+      </div>
+      <a href="contato.html" class="zbtn" style="display:inline-flex;align-items:center;height:56px;padding:0 28px;background:#1D3A2F;color:#F3F0E8;font-size:16px;font-weight:600;text-decoration:none">Enviar currículo</a>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/site.js?v=1"></script>
+<script>
+(function(){
+  var group=document.getElementById('teamFilter');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#teamGrid .zcard'));
+  var empty=document.getElementById('teamEmpty');
+  if(!group)return;
+  group.addEventListener('click',function(e){
+    var btn=e.target.closest('.zchip');if(!btn)return;
+    group.querySelectorAll('.zchip').forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});
+    var f=btn.getAttribute('data-filter');var shown=0;
+    cards.forEach(function(c){var ok=f==='all'||c.getAttribute('data-cat')===f;c.style.display=ok?'':'none';if(ok)shown++;});
+    empty.style.display=shown?'none':'block';
+  });
+})();
+</script>
+</body>
+</html>
